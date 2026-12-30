@@ -8,6 +8,7 @@ import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
 import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantityStepper';
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
 import { Rating } from '../../components/ui/Rating/Rating';
+import { SizeChip } from '../../components/ui/SizeChip/SizeChip';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
 import { useState } from 'react';
@@ -18,6 +19,8 @@ export function UiPage() {
   const [quantity, setQuantity] = useState(1);
   const [smallQuantity, setSmallQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState('#00c12b');
+  const [selectedSize, setSelectedSize] = useState('Medium');
+  const [selectedSmallSize, setSelectedSmallSize] = useState('XX-Small');
 
   return (
     <main className={styles.page}>
@@ -159,6 +162,31 @@ export function UiPage() {
             selected={selectedColor === '#000000'}
             onSelect={() => setSelectedColor('#000000')}
           />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>SizeChip</h2>
+        <div className={styles.row}>
+          {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
+            <SizeChip
+              key={size}
+              label={size}
+              selected={selectedSize === size}
+              onSelect={() => setSelectedSize(size)}
+            />
+          ))}
+        </div>
+        <div className={styles.row}>
+          {['XX-Small', 'Large'].map((size) => (
+            <SizeChip
+              key={size}
+              size="sm"
+              label={size}
+              selected={selectedSmallSize === size}
+              onSelect={() => setSelectedSmallSize(size)}
+            />
+          ))}
         </div>
       </section>
     </main>
