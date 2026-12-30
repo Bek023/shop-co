@@ -4,6 +4,7 @@ import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
 import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
+import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantityStepper';
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
@@ -13,6 +14,8 @@ import styles from './UiPage.module.css';
 
 export function UiPage() {
   const [paymentMethod, setPaymentMethod] = useState('card');
+  const [quantity, setQuantity] = useState(1);
+  const [smallQuantity, setSmallQuantity] = useState(1);
 
   return (
     <main className={styles.page}>
@@ -115,6 +118,14 @@ export function UiPage() {
             value={paymentMethod}
             onChange={setPaymentMethod}
           />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>QuantityStepper</h2>
+        <div className={styles.row}>
+          <QuantityStepper value={quantity} onChange={setQuantity} />
+          <QuantityStepper value={smallQuantity} onChange={setSmallQuantity} size="sm" />
         </div>
       </section>
     </main>
