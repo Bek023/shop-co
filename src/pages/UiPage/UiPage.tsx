@@ -1,6 +1,8 @@
 import { Button } from '../../components/ui/Button/Button';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { Rating } from '../../components/ui/Rating/Rating';
+import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
+import { products } from '../../data/products';
 import styles from './UiPage.module.css';
 
 export function UiPage() {
@@ -39,6 +41,17 @@ export function UiPage() {
           <Rating value={4.5} />
           <Rating value={3} />
           <Rating value={4.5} showValue={false} />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>ProductCard</h2>
+        <div className={styles.row}>
+          {products.map((product) => (
+            <div key={product.id} style={{ width: 295 }}>
+              <ProductCard product={product} />
+            </div>
+          ))}
         </div>
       </section>
     </main>

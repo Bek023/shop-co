@@ -1,0 +1,79 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.imageBox {
+  display: block;
+  aspect-ratio: 295 / 298;
+  border-radius: var(--radius-card);
+  background: var(--color-image-bg);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-bold);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: var(--font-bold);
+}
+
+.oldPrice {
+  font-size: 24px;
+  font-weight: var(--font-bold);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+@media (max-width: 767px) {
+  .card {
+    gap: 4px;
+  }
+
+  .imageBox {
+    margin-bottom: 6px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+
+  .priceRow {
+    gap: 5px;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+
+  .oldPrice {
+    font-size: 20px;
+  }
+}
