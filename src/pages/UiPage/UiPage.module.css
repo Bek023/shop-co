@@ -1,0 +1,19 @@
+.page {
+  display: grid;
+  gap: 40px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px var(--page-gutter);
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}

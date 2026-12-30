@@ -1,0 +1,24 @@
+:root {
+  --font-heading: 'Integral CF', 'Arial Black', sans-serif;
+  --font-body: 'Satoshi', system-ui, sans-serif;
+
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray: #f0f0f0;
+  --color-image-bg: #f0eeed;
+  --color-text-secondary: rgb(0 0 0 / 60%);
+  --color-text-muted: rgb(0 0 0 / 40%);
+  --color-border: rgb(0 0 0 / 10%);
+  --color-discount: #ff3333;
+  --color-discount-bg: rgb(255 51 51 / 10%);
+
+  --radius-pill: 62px;
+  --radius-card: 20px;
+
+  --container: 1240px;
+  --page-gutter: 16px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-bold: 700;
+}
