@@ -1,5 +1,6 @@
 import { Button } from '../../components/ui/Button/Button';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
+import { Input } from '../../components/ui/Input/Input';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
@@ -52,6 +53,16 @@ export function UiPage() {
               <ProductCard product={product} />
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Input</h2>
+        <div className={styles.row}>
+          <Input aria-label="Search" placeholder="Search" />
+          <Input aria-label="Search white" tone="white" placeholder="Search" />
+          <Input aria-label="Email" placeholder="Email" invalid />
+          <Input aria-label="Search disabled" placeholder="Search" disabled />
         </div>
       </section>
     </main>
