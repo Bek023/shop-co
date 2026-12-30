@@ -1,0 +1,82 @@
+# SHOP.CO: ish holati
+
+Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `main` ga qo'shilmagan).
+
+## Qisqacha
+
+- 01-20 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va 76 ta test o'tgan (20-task commit'ida).
+- 21-task (filtr va qidiruv) boshlanmagan hisob: Qwen fayllarni o'qigan, kod yozmagan. Talabi va testi commit qilingan, shuning uchun hozir `npm test` da `catalogQuery.test.ts` yiqiladi. Bu kutilgan holat.
+- Komponentlar `/ui` sahifasida. Haqiqiy sahifalar hali yo'q, ular 25-taskdan boshlanadi.
+- Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
+
+Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
+
+## Bajarilgan tasklar
+
+"Qaytarish": Claude xato topib, Qwen'ga necha marta qaytargani. Vaqt faqat Qwen ishlagan vaqt, tanaffuslarsiz.
+
+| № | Nima | Qaytarish | Vaqt | Topilgan xato |
+|---|---|---|---|---|
+| 01 | Button | 0 | 72 daq | Vaqtning ko'pi Mac uxlab qolgani uchun |
+| 02 | Rating | 0 | 5 daq | Yo'q CSS klassi, Claude olib tashlagan (qoida o'zgarishidan oldin) |
+| 03 | ProductCard | 1 | 4 daq | Eski narx o'lchami |
+| 04 | Input | 1 | 4 daq | `InputProps` export qilinmagan |
+| 05 | FormField | 1 | 3 daq | Xato matnida `id` yo'q, test yiqilgan |
+| 06 | PasswordInput | 0 | 2 daq | |
+| 07 | Checkbox | 0 | 5 daq | |
+| 08 | RadioGroup | 0 | 2 daq | Yo'q CSS klassi, Claude olib tashlagan |
+| 09 | QuantityStepper | 1 | 5 daq | Formatlanmagan |
+| 10 | ColorSwatch | 0 | 2 daq | |
+| 11 | SizeChip | 0 | 3 daq | |
+| 12 | Tabs | 1 | 11 daq | Eni to'liq emas |
+| 13 | Accordion | 1 | 4 daq | Sarlavha va ikonka o'lchami |
+| 14 | Select | 1 | 9 daq | Demoda ro'yxat kesilgan, keraksiz ref |
+| 15 | Pagination | 1 | 5 daq | Eni to'liq emas, yo'q CSS klassi |
+| 16 | RangeSlider | 1 | 4 daq | Tutqichlar $0 da qotib qolgan, ortiqcha ramka |
+| 17 | Drawer | 1 | 6 daq | Oyna chetida qora chiziq |
+| 18 | EmptyState | 1 | 5 daq | Sarlavha shrifti, ortiqcha namunalar |
+| 19 | Toast | 1 | 6 daq | Telefonda matn 3 qatorga siqilgan |
+| 20 | Mock ma'lumotlar | 3 | 43 daq + to'xtatilgan urinish | 7 mahsulotda boshqa kiyim rasmi, sharhlar soni bir xil. Birinchi qaytarishda Qwen tiqilib qolgan |
+
+## Ochiq masalalar
+
+- **Shriftlar yo'q.** Satoshi va Integral CF fayllari `src/assets/fonts/` ga qo'yilishi kerak, hozir tizim shrifti.
+- **Rasmlar vaqtinchalik.** Mahsulot, hero, uslub, brend va to'lov rasmlari Figma skrinshotlaridan qirqilgan, sifati past.
+- **Hudi rasmi yo'q**, hudilarda futbolka rasmi turadi. 42 ta mahsulotga 11 ta rasm.
+- **Ikonkalar qo'lda chizilgan**, Figma'dagi asli bilan almashtirish kerak.
+- **Figma MCP limiti tugagan** (Starter tarif). Product Detail sahifasining rasmi olinmagan, faqat o'lchamlari bor (39-42 tasklar uchun kerak).
+- `~/.claude/commands/qwen.md` da "2 marta chiqmasa, o'zing tuzat" qatori eskirgan. Amaldagi qoida: Claude tuzatmaydi, xatoni aytadi.
+
+## Keyingi safar
+
+1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
+2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
+3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 21 "src/types/product.ts, src/utils/price.ts"`
+5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
+
+22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
+
+## Skriptlar (`docs/qwen/tools/`)
+
+| Fayl | Vazifasi |
+|---|---|
+| `setup.sh` | Ish papkasini tayyorlaydi (`~/.cache/shop-co-qwen`) |
+| `stage.sh <№> "<o'qiladigan fayllar>" "<maslahat>"` | Talab va testlarni commit qiladi, taskni Qwen'ga beradi, natijani tekshiradi |
+| `run.sh <belgi> <topshiriq fayli>` | Bitta topshiriqni ilova orqali yuboradi, masalan xato qaytarish (`t21-a2`) |
+| `look.sh`, `check.sh` | O'zgarishlar; build, lint, test va prettier |
+| `commit2.sh` | Faqat talabda yozilgan fayllarni, hamma tekshiruv o'tsa, commit qiladi |
+| `shot2.sh` | `/ui` ning oxirgi bo'limini 1024 va 390px da suratga oladi |
+| `cool.sh` | Chip 90°C dan ikki o'lchovda oshsa: Qwen to'xtaydi, model xotiradan chiqadi, 10 daqiqa tanaffus |
+| `guard.sh` | Xotira 83% ga yetsa modelni bo'shatadi |
+| `step.sh`, `commit.sh` | 04-19 komponentlar uchun ishlatilgan eski variantlar |
+
+`stop.flag` fayli ish papkasida bo'lsa, `stage.sh` yangi task boshlamaydi.
+
+## Saboqlar
+
+- **Qwen'ga kichik va aniq topshiriq bering.** "Har xil qil" kabi noaniq gap uni uzoq o'ylatadi. 20-taskda bitta javob 7 daqiqa ketib, hech narsa yozilmagan. Aniq qiymatli ikkita kichik topshiriq 5 daqiqada bajarilgan.
+- **Javob chegarasi** `~/.config/opencode/opencode.json` da 8192 dan 16384 ga ko'tarilgan. Tiqilib qolishni bu hal qilmaydi, topshiriqni maydalash kerak.
+- **Testlar ko'rinishni tekshirmaydi.** Tabs, Pagination, Drawer va Toast xatolari faqat suratda ko'ringan. Mobil o'lchamni ham suratga oling.
+- **Tez-tez takrorlanadigan xatolar:** `width: 100%` unutilishi, CSS'da yo'q klass, `:focus-visible` ning umumiy qoidasi `outline: none` dan ustun kelishi.
+- **Harorat:** og'ir taskda chip 2 daqiqada 90°C dan oshishi mumkin. Ventilyator to'liq tezlikda bo'lsa, tanaffuslar kamroq. Ish tugagach "Auto" ga qaytaring.
