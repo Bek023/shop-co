@@ -1,5 +1,6 @@
 import { Button } from '../../components/ui/Button/Button';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
+import { Rating } from '../../components/ui/Rating/Rating';
 import styles from './UiPage.module.css';
 
 export function UiPage() {
@@ -28,6 +29,16 @@ export function UiPage() {
         </div>
         <div className={styles.row}>
           <Button disabled>Disabled</Button>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Rating</h2>
+        <div className={styles.row}>
+          <Rating value={5} />
+          <Rating value={4.5} />
+          <Rating value={3} />
+          <Rating value={4.5} showValue={false} />
         </div>
       </section>
     </main>

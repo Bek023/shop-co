@@ -1,0 +1,43 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star {
+  width: auto;
+  height: 17px;
+}
+
+.value {
+  font-size: 14px;
+  color: var(--color-black);
+}
+
+.valueTotal {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 767px) {
+  .rating {
+    gap: 11px;
+  }
+
+  .stars {
+    gap: 5px;
+  }
+
+  .star {
+    height: 14px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+}
