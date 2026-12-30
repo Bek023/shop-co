@@ -4,12 +4,16 @@ import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
 import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
+import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
+import { useState } from 'react';
 import styles from './UiPage.module.css';
 
 export function UiPage() {
+  const [paymentMethod, setPaymentMethod] = useState('card');
+
   return (
     <main className={styles.page}>
       <h1>UI components</h1>
@@ -96,6 +100,21 @@ export function UiPage() {
           <Checkbox label="Checked" defaultChecked />
           <Checkbox label="Error" error="This field is required" />
           <Checkbox label="Disabled" disabled />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>RadioGroup</h2>
+        <div className={styles.row}>
+          <RadioGroup
+            label="Payment method"
+            options={[
+              { value: 'card', label: 'Card' },
+              { value: 'cash', label: 'Cash on delivery' },
+            ]}
+            value={paymentMethod}
+            onChange={setPaymentMethod}
+          />
         </div>
       </section>
     </main>

@@ -1,0 +1,64 @@
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: auto;
+}
+
+.legend {
+  font-size: 16px;
+  font-weight: var(--font-medium);
+  margin-bottom: 12px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  border-color: var(--color-black);
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.input:checked + .circle::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-black);
+}
+
+.input:focus-visible + .circle {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
