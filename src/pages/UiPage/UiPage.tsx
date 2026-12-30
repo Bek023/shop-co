@@ -16,6 +16,7 @@ import { Rating } from '../../components/ui/Rating/Rating';
 import { Select } from '../../components/ui/Select/Select';
 import { SizeChip } from '../../components/ui/SizeChip/SizeChip';
 import { Tabs } from '../../components/ui/Tabs/Tabs';
+import { Toast } from '../../components/ui/Toast/Toast';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
 import { useState } from 'react';
@@ -34,6 +35,7 @@ export function UiPage() {
   const [priceRange, setPriceRange] = useState<[number, number]>([50, 200]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [toastVariant, setToastVariant] = useState<'success' | 'error' | null>(null);
 
   return (
     <main className={styles.page}>
@@ -314,6 +316,25 @@ export function UiPage() {
           message="Add something you like."
           action={<Button variant="outline">Go shopping</Button>}
         />
+      </section>
+
+      <section className={styles.section}>
+        <h2>Toast</h2>
+        <div className={styles.row}>
+          <Button onClick={() => setToastVariant('success')}>Show success</Button>
+          <Button onClick={() => setToastVariant('error')}>Show error</Button>
+        </div>
+        {toastVariant ? (
+          <Toast
+            message={
+              toastVariant === 'success'
+                ? 'Product added to cart'
+                : 'Failed to add product to cart'
+            }
+            variant={toastVariant}
+            onClose={() => setToastVariant(null)}
+          />
+        ) : null}
       </section>
     </main>
   );
