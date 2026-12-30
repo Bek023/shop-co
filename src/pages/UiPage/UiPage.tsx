@@ -1,5 +1,6 @@
 import { Button } from '../../components/ui/Button/Button';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
+import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
@@ -63,6 +64,18 @@ export function UiPage() {
           <Input aria-label="Search white" tone="white" placeholder="Search" />
           <Input aria-label="Email" placeholder="Email" invalid />
           <Input aria-label="Search disabled" placeholder="Search" disabled />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>FormField</h2>
+        <div className={styles.row}>
+          <FormField label="Email" required>
+            {(field) => <Input {...field} />}
+          </FormField>
+          <FormField label="Password" error="Wrong password" required>
+            {(field) => <Input {...field} type="password" />}
+          </FormField>
         </div>
       </section>
     </main>
