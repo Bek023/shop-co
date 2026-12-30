@@ -1,3 +1,4 @@
+import { Accordion } from '../../components/ui/Accordion/Accordion';
 import { Button } from '../../components/ui/Button/Button';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox';
 import { ColorSwatch } from '../../components/ui/ColorSwatch/ColorSwatch';
@@ -202,6 +203,22 @@ export function UiPage() {
               { id: 'faqs', label: 'FAQs', content: 'FAQ text' },
             ]}
           />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Accordion</h2>
+        <div className={styles.row}>
+          <div style={{ width: 247 }}>
+            <Accordion title="Open section">
+              <p>Visible content</p>
+            </Accordion>
+          </div>
+          <div style={{ width: 247 }}>
+            <Accordion title="Closed section" defaultOpen={false}>
+              <p>Hidden content</p>
+            </Accordion>
+          </div>
         </div>
       </section>
     </main>
