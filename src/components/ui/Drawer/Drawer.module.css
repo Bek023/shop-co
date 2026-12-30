@@ -1,0 +1,96 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-overlay);
+}
+
+.panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--color-white);
+  padding: 20px 16px;
+}
+
+.panel:focus-visible {
+  outline: none;
+}
+
+.left {
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(320px, 85vw);
+  animation: slide-in-left 200ms ease;
+}
+
+.bottom {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 92dvh;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  animation: slide-in-bottom 200ms ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: var(--font-bold);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.closeIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.content {
+  padding-top: 16px;
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left,
+  .bottom {
+    animation: none;
+  }
+}

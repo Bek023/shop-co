@@ -3,6 +3,7 @@ import { Button } from '../../components/ui/Button/Button';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox';
 import { ColorSwatch } from '../../components/ui/ColorSwatch/ColorSwatch';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
+import { Drawer } from '../../components/ui/Drawer/Drawer';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
 import { Pagination } from '../../components/ui/Pagination/Pagination';
@@ -30,6 +31,8 @@ export function UiPage() {
   const [textSort, setTextSort] = useState('popular');
   const [catalogPage, setCatalogPage] = useState(4);
   const [priceRange, setPriceRange] = useState<[number, number]>([50, 200]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   return (
     <main className={styles.page}>
@@ -280,6 +283,27 @@ export function UiPage() {
             />
           </div>
         </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Drawer</h2>
+        <div className={styles.row}>
+          <Button onClick={() => setMenuOpen(true)}>Open menu</Button>
+          <Button variant="outline" onClick={() => setFiltersOpen(true)}>
+            Open filters
+          </Button>
+        </div>
+        <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Menu">
+          <p>Navigation links</p>
+        </Drawer>
+        <Drawer
+          open={filtersOpen}
+          onClose={() => setFiltersOpen(false)}
+          title="Filters"
+          side="bottom"
+        >
+          <p>Filter options</p>
+        </Drawer>
       </section>
     </main>
   );
