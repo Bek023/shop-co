@@ -9,6 +9,7 @@ import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
 import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantityStepper';
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
 import { Rating } from '../../components/ui/Rating/Rating';
+import { Select } from '../../components/ui/Select/Select';
 import { SizeChip } from '../../components/ui/SizeChip/SizeChip';
 import { Tabs } from '../../components/ui/Tabs/Tabs';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
@@ -23,6 +24,8 @@ export function UiPage() {
   const [selectedColor, setSelectedColor] = useState('#00c12b');
   const [selectedSize, setSelectedSize] = useState('Medium');
   const [selectedSmallSize, setSelectedSmallSize] = useState('XX-Small');
+  const [pillSort, setPillSort] = useState('latest');
+  const [textSort, setTextSort] = useState('popular');
 
   return (
     <main className={styles.page}>
@@ -219,6 +222,36 @@ export function UiPage() {
               <p>Hidden content</p>
             </Accordion>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Select</h2>
+        <div className={styles.row}>
+          <Select
+            label="Sort by"
+            variant="pill"
+            options={[
+              { value: 'latest', label: 'Latest' },
+              { value: 'oldest', label: 'Oldest' },
+            ]}
+            value={pillSort}
+            onChange={setPillSort}
+          />
+        </div>
+        <div className={styles.row} style={{ justifyContent: 'flex-end' }}>
+          <Select
+            label="Sort by"
+            variant="text"
+            options={[
+              { value: 'popular', label: 'Most Popular' },
+              { value: 'price-low', label: 'Price: Low to High' },
+              { value: 'price-high', label: 'Price: High to Low' },
+              { value: 'rating', label: 'Rating' },
+            ]}
+            value={textSort}
+            onChange={setTextSort}
+          />
         </div>
       </section>
     </main>
