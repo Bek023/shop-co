@@ -9,6 +9,7 @@ import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantitySte
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { SizeChip } from '../../components/ui/SizeChip/SizeChip';
+import { Tabs } from '../../components/ui/Tabs/Tabs';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
 import { useState } from 'react';
@@ -187,6 +188,20 @@ export function UiPage() {
               onSelect={() => setSelectedSmallSize(size)}
             />
           ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Tabs</h2>
+        <div className={styles.row}>
+          <Tabs
+            label="Product information"
+            items={[
+              { id: 'details', label: 'Product Details', content: 'Details text' },
+              { id: 'reviews', label: 'Rating & Reviews', content: 'Reviews text' },
+              { id: 'faqs', label: 'FAQs', content: 'FAQ text' },
+            ]}
+          />
         </div>
       </section>
     </main>
