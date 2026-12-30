@@ -5,6 +5,7 @@ import { ColorSwatch } from '../../components/ui/ColorSwatch/ColorSwatch';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
+import { Pagination } from '../../components/ui/Pagination/Pagination';
 import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
 import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantityStepper';
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
@@ -26,6 +27,7 @@ export function UiPage() {
   const [selectedSmallSize, setSelectedSmallSize] = useState('XX-Small');
   const [pillSort, setPillSort] = useState('latest');
   const [textSort, setTextSort] = useState('popular');
+  const [catalogPage, setCatalogPage] = useState(4);
 
   return (
     <main className={styles.page}>
@@ -252,6 +254,13 @@ export function UiPage() {
             value={textSort}
             onChange={setTextSort}
           />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Pagination</h2>
+        <div className={styles.row}>
+          <Pagination page={catalogPage} totalPages={10} onChange={setCatalogPage} />
         </div>
       </section>
     </main>
