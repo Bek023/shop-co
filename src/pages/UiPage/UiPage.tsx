@@ -4,6 +4,7 @@ import { Checkbox } from '../../components/ui/Checkbox/Checkbox';
 import { ColorSwatch } from '../../components/ui/ColorSwatch/ColorSwatch';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { Drawer } from '../../components/ui/Drawer/Drawer';
+import { EmptyState } from '../../components/ui/EmptyState/EmptyState';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
 import { Pagination } from '../../components/ui/Pagination/Pagination';
@@ -304,6 +305,15 @@ export function UiPage() {
         >
           <p>Filter options</p>
         </Drawer>
+      </section>
+
+      <section className={styles.section}>
+        <h2>EmptyState</h2>
+        <EmptyState
+          title="Your cart is empty"
+          message="Add something you like."
+          action={<Button variant="outline">Go shopping</Button>}
+        />
       </section>
     </main>
   );
