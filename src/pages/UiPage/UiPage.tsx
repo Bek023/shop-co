@@ -1,4 +1,5 @@
 import { Button } from '../../components/ui/Button/Button';
+import { Checkbox } from '../../components/ui/Checkbox/Checkbox';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
@@ -85,6 +86,16 @@ export function UiPage() {
         <div className={styles.row}>
           <PasswordInput aria-label="Password" />
           <PasswordInput aria-label="Password disabled" disabled />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Checkbox</h2>
+        <div className={styles.row}>
+          <Checkbox label="Unchecked" />
+          <Checkbox label="Checked" defaultChecked />
+          <Checkbox label="Error" error="This field is required" />
+          <Checkbox label="Disabled" disabled />
         </div>
       </section>
     </main>
