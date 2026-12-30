@@ -2,6 +2,7 @@ import { Button } from '../../components/ui/Button/Button';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
+import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
@@ -76,6 +77,14 @@ export function UiPage() {
           <FormField label="Password" error="Wrong password" required>
             {(field) => <Input {...field} type="password" />}
           </FormField>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>PasswordInput</h2>
+        <div className={styles.row}>
+          <PasswordInput aria-label="Password" />
+          <PasswordInput aria-label="Password disabled" disabled />
         </div>
       </section>
     </main>
