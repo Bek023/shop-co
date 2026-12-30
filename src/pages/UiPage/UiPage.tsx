@@ -1,5 +1,6 @@
 import { Button } from '../../components/ui/Button/Button';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox';
+import { ColorSwatch } from '../../components/ui/ColorSwatch/ColorSwatch';
 import { DiscountBadge } from '../../components/ui/DiscountBadge/DiscountBadge';
 import { FormField } from '../../components/ui/FormField/FormField';
 import { Input } from '../../components/ui/Input/Input';
@@ -16,6 +17,7 @@ export function UiPage() {
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [quantity, setQuantity] = useState(1);
   const [smallQuantity, setSmallQuantity] = useState(1);
+  const [selectedColor, setSelectedColor] = useState('#00c12b');
 
   return (
     <main className={styles.page}>
@@ -126,6 +128,37 @@ export function UiPage() {
         <div className={styles.row}>
           <QuantityStepper value={quantity} onChange={setQuantity} />
           <QuantityStepper value={smallQuantity} onChange={setSmallQuantity} size="sm" />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>ColorSwatch</h2>
+        <div className={styles.row}>
+          <ColorSwatch
+            color="#00c12b"
+            label="Green"
+            selected={selectedColor === '#00c12b'}
+            onSelect={() => setSelectedColor('#00c12b')}
+          />
+          <ColorSwatch
+            color="#063af5"
+            label="Blue"
+            selected={selectedColor === '#063af5'}
+            onSelect={() => setSelectedColor('#063af5')}
+          />
+          <ColorSwatch
+            color="#ffffff"
+            label="White"
+            light
+            selected={selectedColor === '#ffffff'}
+            onSelect={() => setSelectedColor('#ffffff')}
+          />
+          <ColorSwatch
+            color="#000000"
+            label="Black"
+            selected={selectedColor === '#000000'}
+            onSelect={() => setSelectedColor('#000000')}
+          />
         </div>
       </section>
     </main>
