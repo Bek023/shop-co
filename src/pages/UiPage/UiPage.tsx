@@ -9,6 +9,7 @@ import { Pagination } from '../../components/ui/Pagination/Pagination';
 import { PasswordInput } from '../../components/ui/PasswordInput/PasswordInput';
 import { QuantityStepper } from '../../components/ui/QuantityStepper/QuantityStepper';
 import { RadioGroup } from '../../components/ui/RadioGroup/RadioGroup';
+import { RangeSlider } from '../../components/ui/RangeSlider/RangeSlider';
 import { Rating } from '../../components/ui/Rating/Rating';
 import { Select } from '../../components/ui/Select/Select';
 import { SizeChip } from '../../components/ui/SizeChip/SizeChip';
@@ -28,6 +29,7 @@ export function UiPage() {
   const [pillSort, setPillSort] = useState('latest');
   const [textSort, setTextSort] = useState('popular');
   const [catalogPage, setCatalogPage] = useState(4);
+  const [priceRange, setPriceRange] = useState<[number, number]>([50, 200]);
 
   return (
     <main className={styles.page}>
@@ -261,6 +263,22 @@ export function UiPage() {
         <h2>Pagination</h2>
         <div className={styles.row}>
           <Pagination page={catalogPage} totalPages={10} onChange={setCatalogPage} />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>RangeSlider</h2>
+        <div className={styles.row}>
+          <div style={{ width: 247 }}>
+            <RangeSlider
+              label="Price"
+              min={0}
+              max={250}
+              value={priceRange}
+              onChange={setPriceRange}
+              formatValue={(price) => `$${price}`}
+            />
+          </div>
         </div>
       </section>
     </main>
