@@ -57,6 +57,8 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 
 22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
 
+Figma suratlari va o'lchamlari (`metadata.xml`): `docs/figma/`. Figma limiti tugagan, shuning uchun solishtirishda shulardan foydalaning.
+
 ## Skriptlar (`docs/qwen/tools/`)
 
 | Fayl | Vazifasi |
