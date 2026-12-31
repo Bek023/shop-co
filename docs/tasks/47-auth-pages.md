@@ -10,5 +10,9 @@
 - Login: Email, Password, Log In; Sign Up havolasi. Xato: "Wrong email or password". Keyin `location.state.from` ga (faqat ichki yo'l), aks holda `/`.
 - Kirgan foydalanuvchi bu manzillarda `/profile` ga yo'naltiriladi (Sign Up muvaffaqiyat ekrani bundan mustasno). `autoComplete` qiymatlari to'g'ri.
 
+- Aniq matnlar: sarlavhalar "Sign Up" va "Log In"; muvaffaqiyat "Welcome, {ism}!", toast "Promo code copied", "Start shopping" (`/category/all`). Xatolar: "The passwords do not match.", "Please accept the terms.", "This email is already registered."; login xatosi `role="alert"`.
+- Ichki yo'l: `/` bilan boshlanadi, ikkinchi belgisi `/` yoki `\` emas.
+
 ## Tayyor bo'ldi, agar
+
 `npm run build`, `npm run lint`, `npx prettier --check src` va shu task testlari xatosiz o'tsa.
