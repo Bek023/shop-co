@@ -69,3 +69,6 @@ t41-a1 exit=0 seconds=590 limit_hits=0 session=ses_d34c1719cffeAzVciEhoQYEB8r
 t42-a1 exit=0 seconds=527 limit_hits=0 session=ses_d34b7b4eaffexG2P23jb7RubfP
 t42-a2 exit=0 seconds=65 limit_hits=0 session=ses_d34aef16cffemi4HaWb21FS0D2
 t43-a1 exit=0 seconds=136 limit_hits=0 session=ses_d34addcccffeL7xjJI8uODSwtY
+t44-a1 exit=0 seconds=708 limit_hits=0 session=ses_d34ab562effequhn7EdyYnxF5q
+t44-a2 exit=0 seconds=259 limit_hits=0 session=ses_d349fd6a1ffe4652Yo6EJbzQkN
+t44-a3 exit=0 seconds=78 limit_hits=0 session=ses_d3488f672ffeggKCAzvydwSIXA
