@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-36 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (36-task commit'ida).
+- 01-37 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (37-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -52,6 +52,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 34 | ReviewCard va ReviewCarousel | 1 | 4 daq | Sarlavha matni, `id`, qator balandligi |
 | 35 | Bosh sahifa | 0 | 4 daq | |
 | 36 | FilterPanel | 2 | 7 daq | O'lcham tugmasi katta edi, telefonda ortiqcha bo'shliq |
+| 37 | CatalogView | 1 | 9 daq | Telefonda filtr tugmasi joyi, saralash rangi |
 
 ## Ochiq masalalar
 
@@ -69,7 +70,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 37 "src/features/catalog/catalogQuery.ts, src/features/catalog/FilterPanel/FilterPanel.tsx, src/features/catalog/ProductGrid/ProductGrid.tsx, src/components/ui/Drawer/Drawer.tsx, src/components/ui/Select/Select.tsx, src/components/ui/Pagination/Pagination.tsx"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 38 "src/App.tsx, src/features/catalog/CatalogView/CatalogView.tsx, src/features/catalog/catalogQuery.ts, src/pages/HomePage/HomePage.tsx, src/components/layout/Breadcrumbs/Breadcrumbs.tsx, src/components/ui/EmptyState/EmptyState.tsx"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
