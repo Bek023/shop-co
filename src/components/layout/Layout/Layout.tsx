@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router';
+import { Footer } from '../Footer/Footer';
 import { Header } from '../Header/Header';
 import { TopBanner } from '../TopBanner/TopBanner';
 import styles from './Layout.module.css';
@@ -17,6 +18,7 @@ export function Layout() {
           <Outlet />
         </Suspense>
       </main>
+      <Footer />
     </>
   );
 }
