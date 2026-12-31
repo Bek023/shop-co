@@ -65,3 +65,4 @@ t37-a2 exit=0 seconds=60 limit_hits=0 session=ses_d34ecb78effewAg0fAAYO2Hmyz
 t38-a1 exit=0 seconds=580 limit_hits=0 session=ses_d34eb5cbdffeGkVN8vZjNTzYeX
 t39-a1 exit=0 seconds=122 limit_hits=0 session=ses_d34e1bae9ffec97LYT291B8pX7
 t40-a1 stopped seconds=1880 limit_hits=0 (test bug, fixed by hand)
+t41-a1 exit=0 seconds=590 limit_hits=0 session=ses_d34c1719cffeAzVciEhoQYEB8r
