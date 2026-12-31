@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-39 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (39-task commit'ida).
+- 01-40 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (40-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -55,6 +55,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 37 | CatalogView | 1 | 9 daq | Telefonda filtr tugmasi joyi, saralash rangi |
 | 38 | CategoryPage va SearchPage | 0 | 10 daq | |
 | 39 | ProductGallery | 0 | 2 daq | |
+| 40 | ProductInfo va toast | 0 | 31 daq | Testda mening xatoim bor edi (ikki `status`), Qwen kodi birinchi urinishda to'g'ri |
 
 ## Ochiq masalalar
 
@@ -72,7 +73,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 40 "src/main.tsx, src/store/cart/CartProvider.tsx, src/store/cart/useCart.ts, src/data/colors.ts, src/features/catalog/ProductCard/ProductCard.tsx, src/components/ui/*"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 41 "src/features/reviews/ReviewCard/ReviewCard.tsx, src/components/ui/Select/Select.tsx, src/store/toast/useToast.ts, src/components/ui/Button/Button.tsx"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
