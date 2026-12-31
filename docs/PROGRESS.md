@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-27 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (27-task commit'ida).
+- 01-28 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (28-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -43,6 +43,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 25 | Yo'llar va umumiy qobiq | 1 | 5 daq | Ikki sahifa `React.lazy` siz, 10 ta bir xil blok |
 | 26 | TopBanner | 1 | 10 daq | CSS klasslar yozilgan, lekin komponentga ulanmagan (faqat suratda ko'ringan) |
 | 27 | Header, desktop | 0 | 11 daq | |
+| 28 | Header, mobil | 1 | 7 daq | Qidiruv maydoni chiziqqa yopishgan (faqat suratda ko'ringan) |
 
 ## Ochiq masalalar
 
@@ -59,10 +60,10 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 28 "src/components/layout/Header/Header.tsx, src/components/ui/Drawer/Drawer.tsx, src/features/search/SearchForm/SearchForm.tsx"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 29 "src/styles/tokens.css, src/components/ui/Accordion/Accordion.tsx"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
-22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
+22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
 
 Figma suratlari va o'lchamlari (`metadata.xml`): `docs/figma/`. Figma limiti tugagan, shuning uchun solishtirishda shulardan foydalaning.
 
