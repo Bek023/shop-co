@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router';
+import { Header } from '../Header/Header';
 import { TopBanner } from '../TopBanner/TopBanner';
 import styles from './Layout.module.css';
 
@@ -10,6 +11,7 @@ export function Layout() {
         Skip to content
       </a>
       <TopBanner />
+      <Header />
       <main id="main" tabIndex={-1} className={styles.main}>
         <Suspense fallback={<p role="status">Loading...</p>}>
           <Outlet />
