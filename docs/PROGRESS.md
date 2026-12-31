@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-41 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (41-task commit'ida).
+- 01-42 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (42-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -57,6 +57,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 39 | ProductGallery | 0 | 2 daq | |
 | 40 | ProductInfo va toast | 0 | 31 daq | Testda mening xatoim bor edi (ikki `status`), Qwen kodi birinchi urinishda to'g'ri |
 | 41 | ReviewsSection | 0 | 10 daq | |
+| 42 | ProductPage | 1 | 10 daq | Savol-javobda saytda yo'q xizmatlar yozilgan edi |
 
 ## Ochiq masalalar
 
@@ -74,7 +75,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 42 "src/App.tsx, src/pages/HomePage/HomePage.tsx, src/services/productService.ts, src/components/ui/Tabs/Tabs.tsx, src/features/product/*, src/features/reviews/ReviewsSection/ReviewsSection.tsx"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 43 "src/types/user.ts, src/utils/price.ts"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
