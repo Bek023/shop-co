@@ -16,6 +16,11 @@ const PlaceholderPage = lazy(() =>
     default: module.PlaceholderPage,
   })),
 );
+const HomePage = lazy(() =>
+  import('./pages/HomePage/HomePage').then((module) => ({
+    default: module.HomePage,
+  })),
+);
 
 const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
 
@@ -33,7 +38,7 @@ export function App() {
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<PlaceholderPage title="Home" />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/category/:style" element={<CategoryRoute />} />
           <Route path="/product/:id" element={<PlaceholderPage title="Product" />} />
           <Route path="/search" element={<PlaceholderPage title="Search" />} />
