@@ -2,25 +2,23 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import cartIcon from '../../../assets/icons/cart.svg';
 import chevronDownIcon from '../../../assets/icons/chevron-down.svg';
+import menuIcon from '../../../assets/icons/menu.svg';
+import searchIcon from '../../../assets/icons/search.svg';
 import userIcon from '../../../assets/icons/user.svg';
 import { SearchForm } from '../../../features/search/SearchForm/SearchForm';
 import { useCart } from '../../../store/cart/useCart';
 import { useSession } from '../../../store/session/useSession';
 import { CartBadge } from '../CartBadge/CartBadge';
+import { MobileMenu } from '../MobileMenu/MobileMenu';
+import { SHOP_LINKS } from '../MobileMenu/shopLinks';
 import styles from './Header.module.css';
-
-const SHOP_LINKS = [
-  { label: 'Casual', to: '/category/casual' },
-  { label: 'Formal', to: '/category/formal' },
-  { label: 'Party', to: '/category/party' },
-  { label: 'Gym', to: '/category/gym' },
-  { label: 'All products', to: '/category/all' },
-];
 
 export function Header() {
   const { count } = useCart();
   const { user } = useSession();
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const shopItemRef = useRef<HTMLLIElement>(null);
   const shopButtonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
@@ -48,10 +46,18 @@ export function Header() {
   return (
     <header>
       <div className={styles.container}>
+        <button
+          type="button"
+          aria-label="Open menu"
+          className={styles.burger}
+          onClick={() => setMenuOpen(true)}
+        >
+          <img src={menuIcon} alt="" className={styles.icon} />
+        </button>
         <Link to="/" className={styles.logo}>
           SHOP.CO
         </Link>
-        <nav aria-label="Main">
+        <nav aria-label="Main" className={styles.nav}>
           <ul className={styles.menu}>
             <li ref={shopItemRef} className={styles.shopItem}>
               <button
@@ -96,6 +102,15 @@ export function Header() {
           <SearchForm />
         </div>
         <div className={styles.icons}>
+          <button
+            type="button"
+            aria-label="Search"
+            aria-expanded={searchOpen}
+            className={styles.searchToggle}
+            onClick={() => setSearchOpen((value) => !value)}
+          >
+            <img src={searchIcon} alt="" className={styles.icon} />
+          </button>
           <Link
             to="/cart"
             className={styles.iconLink}
@@ -113,6 +128,12 @@ export function Header() {
           </Link>
         </div>
       </div>
+      {searchOpen ? (
+        <div className={styles.mobileSearch}>
+          <SearchForm autoFocus onSubmitted={() => setSearchOpen(false)} />
+        </div>
+      ) : null}
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }
