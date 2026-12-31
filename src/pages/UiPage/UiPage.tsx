@@ -38,7 +38,7 @@ export function UiPage() {
   const [toastVariant, setToastVariant] = useState<'success' | 'error' | null>(null);
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <h1>UI components</h1>
 
       <section className={styles.section}>
@@ -336,6 +336,6 @@ export function UiPage() {
           />
         ) : null}
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,11 +1,52 @@
-import { Link, Route, Routes } from 'react-router';
-import { UiPage } from './pages/UiPage/UiPage';
+import { lazy } from 'react';
+import { Route, Routes, useParams } from 'react-router';
+import { Layout } from './components/layout/Layout/Layout';
+import { ScrollToTop } from './components/layout/ScrollToTop';
+
+const UiPage = lazy(() =>
+  import('./pages/UiPage/UiPage').then((module) => ({ default: module.UiPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage/NotFoundPage').then((module) => ({
+    default: module.NotFoundPage,
+  })),
+);
+const PlaceholderPage = lazy(() =>
+  import('./pages/PlaceholderPage/PlaceholderPage').then((module) => ({
+    default: module.PlaceholderPage,
+  })),
+);
+
+const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
+
+function CategoryRoute() {
+  const { style } = useParams();
+  if (!style || !stylesList.includes(style)) {
+    return <NotFoundPage />;
+  }
+  return <PlaceholderPage title="Category" />;
+}
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Link to="/ui">UI components</Link>} />
-      <Route path="/ui" element={<UiPage />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<PlaceholderPage title="Home" />} />
+          <Route path="/category/:style" element={<CategoryRoute />} />
+          <Route path="/product/:id" element={<PlaceholderPage title="Product" />} />
+          <Route path="/search" element={<PlaceholderPage title="Search" />} />
+          <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
+          <Route path="/sign-up" element={<PlaceholderPage title="Sign Up" />} />
+          <Route path="/login" element={<PlaceholderPage title="Log In" />} />
+          <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
+          <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
+          <Route path="/order/:number" element={<PlaceholderPage title="Order" />} />
+          <Route path="/ui" element={<UiPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
