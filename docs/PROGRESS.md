@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-26 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (26-task commit'ida).
+- 01-27 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (27-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -42,6 +42,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 24 | Foydalanuvchi va sessiya | 0 | 10 daq | |
 | 25 | Yo'llar va umumiy qobiq | 1 | 5 daq | Ikki sahifa `React.lazy` siz, 10 ta bir xil blok |
 | 26 | TopBanner | 1 | 10 daq | CSS klasslar yozilgan, lekin komponentga ulanmagan (faqat suratda ko'ringan) |
+| 27 | Header, desktop | 0 | 11 daq | |
 
 ## Ochiq masalalar
 
@@ -58,7 +59,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 27 "src/components/layout/Layout/Layout.tsx, src/components/ui/Input/Input.tsx, src/store/cart/useCart.ts, src/store/session/useSession.ts"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 28 "src/components/layout/Header/Header.tsx, src/components/ui/Drawer/Drawer.tsx, src/features/search/SearchForm/SearchForm.tsx"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
