@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-45 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (45-task commit'ida).
+- 01-46 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (46-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -61,6 +61,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 43 | Hisob va promo kod | 0 | 2 daq | Shaxsiy kod ham 20% |
 | 44 | CartItem va OrderSummary | 2 | 17 daq | Telefonda uzun nom siqilgan, birinchi tuzatish ko'rsatmam noto'g'ri edi |
 | 45 | CartPage | 0 | 12 daq | Birinchi urinishda qabul qilindi |
+| 46 | validation va useForm | 1 | 10 daq | setValue turi maydonga bog'landi |
 
 ## Ochiq masalalar
 
@@ -78,7 +79,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 46 "src/services/authService.ts, src/components/ui/FormField/FormField.tsx"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 47 "src/hooks/useForm.ts, src/utils/validation.ts, src/components/ui/FormField/FormField.tsx, src/store/session/useSession.ts"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
