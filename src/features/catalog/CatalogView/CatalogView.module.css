@@ -1,0 +1,130 @@
+.view {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar {
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 15px;
+}
+
+.header h1 {
+  font-size: 32px;
+  line-height: 43px;
+  font-weight: var(--font-bold);
+  margin-right: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.sort > span {
+  color: var(--color-text-secondary);
+}
+
+.filterButton {
+  display: none;
+}
+
+.filterButton img {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.pagination {
+  border-top: 1px solid var(--color-border);
+  margin-top: 32px;
+  padding-top: 20px;
+}
+
+@media (max-width: 1023px) {
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .filterButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+  }
+
+  .filterButton::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-gray);
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title filter'
+      'status sort';
+    column-gap: 12px;
+    row-gap: 0;
+  }
+
+  .header h1 {
+    grid-area: title;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .status {
+    grid-area: status;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .sort {
+    grid-area: sort;
+    font-size: 14px;
+    justify-self: end;
+  }
+
+  .filterButton {
+    grid-area: filter;
+    justify-self: end;
+  }
+}
