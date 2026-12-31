@@ -36,6 +36,11 @@ const ProductPage = lazy(() =>
     default: module.ProductPage,
   })),
 );
+const CartPage = lazy(() =>
+  import('./pages/CartPage/CartPage').then((module) => ({
+    default: module.CartPage,
+  })),
+);
 
 const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
 
@@ -57,7 +62,7 @@ export function App() {
           <Route path="/category/:style" element={<CategoryRoute />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/search" element={<SearchPage />} />
-          <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
+          <Route path="/cart" element={<CartPage />} />
           <Route path="/sign-up" element={<PlaceholderPage title="Sign Up" />} />
           <Route path="/login" element={<PlaceholderPage title="Log In" />} />
           <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
