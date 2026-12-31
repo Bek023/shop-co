@@ -4,8 +4,8 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-24 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (24-task commit'ida).
-- Komponentlar `/ui` sahifasida. Haqiqiy sahifalar hali yo'q, ular 25-taskdan boshlanadi.
+- 01-25 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (25-task commit'ida).
+- Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
 Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
@@ -40,6 +40,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 22 | Mahsulot servisi | 0 | 4 daq | Testdagi sharh chegarasi ma'lumotga mos emas edi, Claude boshlashdan oldin tuzatgan |
 | 23 | Savat holati | 0 | 4 daq | |
 | 24 | Foydalanuvchi va sessiya | 0 | 10 daq | |
+| 25 | Yo'llar va umumiy qobiq | 1 | 5 daq | Ikki sahifa `React.lazy` siz, 10 ta bir xil blok |
 
 ## Ochiq masalalar
 
@@ -56,7 +57,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 25 "src/App.tsx, src/main.tsx, src/components/ui/EmptyState/EmptyState.tsx, src/components/ui/Button/Button.module.css, src/styles/tokens.css, src/pages/UiPage/UiPage.module.css"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 26 "src/components/layout/Layout/Layout.tsx, src/store/session/useSession.ts, src/utils/storage.ts"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
