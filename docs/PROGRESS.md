@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-21 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (21-task commit'ida).
+- 01-22 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (22-task commit'ida).
 - Komponentlar `/ui` sahifasida. Haqiqiy sahifalar hali yo'q, ular 25-taskdan boshlanadi.
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -37,6 +37,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 19 | Toast | 1 | 6 daq | Telefonda matn 3 qatorga siqilgan |
 | 20 | Mock ma'lumotlar | 3 | 43 daq + to'xtatilgan urinish | 7 mahsulotda boshqa kiyim rasmi, sharhlar soni bir xil. Birinchi qaytarishda Qwen tiqilib qolgan |
 | 21 | Katalog mantig'i | 0 | 4 daq | |
+| 22 | Mahsulot servisi | 0 | 4 daq | Testdagi sharh chegarasi ma'lumotga mos emas edi, Claude boshlashdan oldin tuzatgan |
 
 ## Ochiq masalalar
 
@@ -52,7 +53,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 22 "src/types/product.ts, src/types/review.ts, src/data/reviews.ts"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 23 "src/main.tsx"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklar uchun aniqlashtirilgan talab va testlar `docs/qwen/prepared/` da tayyor. `stage.sh` ularni o'zi joyiga qo'yadi. **Bu testlar hali ishga tushirilmagan**: yiqilsa, avval xato testdami yoki kodda ekanini aniqlang. 29-55 uchun testlar hali yozilmagan. Umumiy reja: [tasks/README.md](tasks/README.md).
