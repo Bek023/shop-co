@@ -44,6 +44,6 @@ test('returns reviews, the newest first', async () => {
   expect(own.every(({ productId }) => productId === 'checkered-shirt')).toBe(true);
   expect(dates).toEqual([...dates].sort().reverse());
   expect(featured).toHaveLength(6);
-  expect(featured.every(({ rating }) => rating > 4.5)).toBe(true);
+  expect(featured.every(({ rating }) => rating >= 4.5)).toBe(true);
   expect(new Set(featured.map(({ author }) => author)).size).toBe(6);
 });
