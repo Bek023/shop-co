@@ -1,0 +1,42 @@
+.strip {
+  background: var(--color-black);
+}
+
+.container {
+  width: min(100% - 2 * var(--page-gutter), var(--container));
+  margin-inline: auto;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 122px;
+  list-style: none;
+}
+
+@media (max-width: 1023px) {
+  .image,
+  .zara {
+    width: auto;
+    height: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .list {
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 32px;
+    padding: 40px 0;
+  }
+
+  .image {
+    height: 24px;
+  }
+
+  .zara {
+    height: 26px;
+  }
+}
