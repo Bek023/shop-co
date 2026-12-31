@@ -25,7 +25,7 @@ const product: Product = {
 };
 
 function Lines() {
-  return <output data-testid="lines">{JSON.stringify(useCart().lines)}</output>;
+  return <span data-testid="lines">{JSON.stringify(useCart().lines)}</span>;
 }
 
 const open = (item = product) =>
