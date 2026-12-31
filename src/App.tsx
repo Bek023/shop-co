@@ -21,6 +21,16 @@ const HomePage = lazy(() =>
     default: module.HomePage,
   })),
 );
+const CategoryPage = lazy(() =>
+  import('./pages/CategoryPage/CategoryPage').then((module) => ({
+    default: module.CategoryPage,
+  })),
+);
+const SearchPage = lazy(() =>
+  import('./pages/SearchPage/SearchPage').then((module) => ({
+    default: module.SearchPage,
+  })),
+);
 
 const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
 
@@ -29,7 +39,7 @@ function CategoryRoute() {
   if (!style || !stylesList.includes(style)) {
     return <NotFoundPage />;
   }
-  return <PlaceholderPage title="Category" />;
+  return <CategoryPage />;
 }
 
 export function App() {
@@ -41,7 +51,7 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:style" element={<CategoryRoute />} />
           <Route path="/product/:id" element={<PlaceholderPage title="Product" />} />
-          <Route path="/search" element={<PlaceholderPage title="Search" />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
           <Route path="/sign-up" element={<PlaceholderPage title="Sign Up" />} />
           <Route path="/login" element={<PlaceholderPage title="Log In" />} />

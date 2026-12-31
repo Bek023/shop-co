@@ -1,0 +1,27 @@
+.page {
+  width: min(100% - 2 * var(--page-gutter), var(--container));
+  margin-inline: auto;
+  padding-top: 24px;
+}
+
+.crumbs {
+  margin-bottom: 24px;
+  line-height: 22px;
+}
+
+.alert {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 40px var(--page-gutter);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 20px;
+  }
+
+  .crumbs {
+    margin-bottom: 12px;
+  }
+}
