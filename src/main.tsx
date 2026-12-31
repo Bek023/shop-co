@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import { App } from './App';
 import { CartProvider } from './store/cart/CartProvider';
 import { SessionProvider } from './store/session/SessionProvider';
+import { ToastProvider } from './store/toast/ToastProvider';
 import './styles/global.css';
 
 const root = document.getElementById('root');
@@ -14,7 +15,9 @@ createRoot(root).render(
     <BrowserRouter>
       <SessionProvider>
         <CartProvider>
-          <App />
+          <ToastProvider>
+            <App />
+          </ToastProvider>
         </CartProvider>
       </SessionProvider>
     </BrowserRouter>
