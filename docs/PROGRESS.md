@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2026-12-31. Branch: `qwen/ui-components` (push qilinmagan, `
 
 ## Qisqacha
 
-- 01-30 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (30-task commit'ida).
+- 01-31 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (31-task commit'ida).
 - Komponentlar `/ui` sahifasida. Yo'llar ishlaydi, lekin sahifalar hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -46,12 +46,14 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 28 | Header, mobil | 1 | 7 daq | Qidiruv maydoni chiziqqa yopishgan (faqat suratda ko'ringan) |
 | 29 | Breadcrumbs | 0 | 2 daq | Ko'rinishi sahifaga qo'yilganda tekshiriladi |
 | 30 | NewsletterBanner va Footer | 1 | 12 daq | Uchta o'lcham farqi: havolalar qadami, tugma, mobil oraliq |
+| 31 | Hero va BrandsStrip | 1 | 13 daq | Telefonda rasm tagida bo'sh joy (faqat suratda ko'ringan, topshiriqda ham aytilmagan edi) |
 
 ## Ochiq masalalar
 
 - **Integral CF yo'q (pullik).** O'rnida bepul Archivo Black turibdi. Litsenziya olinsa: faylni `src/assets/fonts/` ga qo'yib, `src/styles/fonts.css` ga `'Integral CF'` uchun `@font-face` qo'shing, `tokens.css` da u birinchi turibdi.
 - **Satoshi** Fontshare'dan olingan, saytda bepul. Litsenziyasi faylni boshqalarga tarqatishni taqiqlaydi, shuning uchun repo ochiq (public) qilinsa, `.woff2` ni repodan chiqarish kerak.
 - **Rasmlar vaqtinchalik.** Mahsulot, hero, uslub, brend va to'lov rasmlari Figma skrinshotlaridan qirqilgan, sifati past.
+- **`hero-mobile.webp` tepasida matn izi bor** (Figma suratidan qirqilgan), CSS tepasini kesib yashiradi. Asl rasm kelganda almashtiring.
 - **Hudi rasmi yo'q**, hudilarda futbolka rasmi turadi. 42 ta mahsulotga 11 ta rasm.
 - **Ikonkalar qo'lda chizilgan**, Figma'dagi asli bilan almashtirish kerak.
 - **Figma MCP limiti tugagan** (Starter tarif). Product Detail sahifasining rasmi olinmagan, faqat o'lchamlari bor (39-42 tasklar uchun kerak).
@@ -62,7 +64,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 31 "src/styles/tokens.css, src/components/ui/Button/Button.module.css"`
+4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 32 "src/features/catalog/ProductCard/ProductCard.tsx, src/features/catalog/ProductCard/ProductCard.module.css"`
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
