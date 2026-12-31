@@ -31,6 +31,11 @@ const SearchPage = lazy(() =>
     default: module.SearchPage,
   })),
 );
+const ProductPage = lazy(() =>
+  import('./pages/ProductPage/ProductPage').then((module) => ({
+    default: module.ProductPage,
+  })),
+);
 
 const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
 
@@ -50,7 +55,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:style" element={<CategoryRoute />} />
-          <Route path="/product/:id" element={<PlaceholderPage title="Product" />} />
+          <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
           <Route path="/sign-up" element={<PlaceholderPage title="Sign Up" />} />
