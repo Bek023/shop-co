@@ -2,7 +2,7 @@
 
 **Bosqich:** 3. Umumiy layout
 **Yarat:** `src/components/layout/NewsletterBanner/`, `src/components/layout/Footer/`
-**O'zgartir:** `Layout`
+**O'zgartir:** `src/components/layout/Layout/`
 **Test:** `src/components/layout/NewsletterBanner/NewsletterBanner.test.tsx` (tayyor bo'ladi, tegma)
 
 - Newsletter: qora blok, radius 20px, konteyner enida, 180px, padding `36px 64px`; sarlavha "STAY UPTO DATE ABOUT OUR LATEST OFFERS" (`--font-heading`, 40px, eni 551px). O'ngda 349px ustun: `Input tone="white"` + `mail.svg`, oq `Subscribe to Newsletter` tugmasi, oraliq 14px. Mobil: ustma-ust, sarlavha 32px, padding `32px 24px`.
