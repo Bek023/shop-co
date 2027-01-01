@@ -42,6 +42,11 @@ const CartPage = lazy(() =>
     default: module.CartPage,
   })),
 );
+const CheckoutPage = lazy(() =>
+  import('./pages/CheckoutPage/CheckoutPage').then((module) => ({
+    default: module.CheckoutPage,
+  })),
+);
 const SignUpPage = lazy(() =>
   import('./pages/SignUpPage/SignUpPage').then((module) => ({
     default: module.SignUpPage,
@@ -89,7 +94,7 @@ export function App() {
               </RequireAuth>
             }
           />
-          <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/order/:number" element={<PlaceholderPage title="Order" />} />
           <Route path="/ui" element={<UiPage />} />
           <Route path="*" element={<NotFoundPage />} />
