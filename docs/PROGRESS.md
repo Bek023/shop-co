@@ -1,10 +1,12 @@
 # SHOP.CO: ish holati
 
-Oxirgi yangilanish: 2027-01-02. Branch: `qwen/ui-components` (`main` ga qo'shilmagan).
+Oxirgi yangilanish: 2027-01-02. Sayt: `qwen/ui-components`, `main` ga [pull request #1](https://github.com/Bek023/shop-co/pull/1) ochiq. Backend: `qwen/backend` (shu branch'dan ajralgan).
 
 ## Qisqacha
 
-- 01-55 tasklarning hammasi tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (55-task commit'ida).
+- **Sayt (01-55) tayyor.** Hozircha ma'lumotlarni brauzerdan oladi.
+- **Backend (56-63) boshlandi:** 56 tayyor, 57-63 qolgan. Sayt serverga hali ulanmagan. Reja: [backend.md](backend.md).
+- 56-task commit'ida build, server tiplari, lint, prettier va 284 ta testning hammasi o'tgan.
 - Komponentlar `/ui` sahifasida. Hamma sahifalar tayyor.
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -71,16 +73,18 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 53 | Oraliq kengliklar | 0 | 2 daq | 13 sahifa va holat, 7 kenglik: aylanish va kesilgan matn yo'q. Bosish joylari 44px qilindi, footer havolalari 32px qoldi (Figma oralig'i) |
 | 54 | Accessibility va klaviatura | 0 | to'xtatilgan | Kod birinchi urinishda to'g'ri. Claude testida `scrollIntoView` yo'q edi, Qwen shu ustida tiqilib qolgani uchun to'xtatilgan |
 | 55 | Tezlik | 1 | 3 daq | Yuklanishda footer sakragan. Lighthouse mobil, 6 sahifa: Performance 97-100, Accessibility 97-100, qolganlari 100 |
+| 56 | Server asosi va baza | 1 | to'xtatilgan + 2 daq | Claude testida xato bor edi (`beforeEach` mock'ni qaytargan, Vitest uni chaqirgan). Qwen shuni qidirib tiqilgan, to'xtatilgan. Keyin sinov yozuvlari tozalandi, uzilgan so'rovga javob tuzatildi |
 
 ## Ochiq masalalar
 
 - **Integral CF yo'q (pullik).** O'rnida bepul Archivo Black turibdi. Litsenziya olinsa: faylni `src/assets/fonts/` ga qo'yib, `src/styles/fonts.css` ga `'Integral CF'` uchun `@font-face` qo'shing, `tokens.css` da u birinchi turibdi.
-- **Satoshi** Fontshare'dan olingan, saytda bepul. Litsenziyasi faylni boshqalarga tarqatishni taqiqlaydi, shuning uchun repo ochiq (public) qilinsa, `.woff2` ni repodan chiqarish kerak.
+- **Satoshi** fayli git'da yo'q (litsenziyasi tarqatishni taqiqlaydi, repo ochiq). Toza nusxada build o'tadi, lekin matn tizim shriftida chiqadi: faylni `src/assets/fonts/Satoshi-Variable.woff2` ga qo'lda qo'yish kerak. Hostingga joylashdan oldin hal qilinsin.
 - **Rasmlar vaqtinchalik.** Mahsulot, hero, uslub, brend va to'lov rasmlari Figma skrinshotlaridan qirqilgan, sifati past.
 - **`hero-mobile.webp` tepasida matn izi bor** (Figma suratidan qirqilgan), CSS tepasini kesib yashiradi. Asl rasm kelganda almashtiring.
 - **Hudi rasmi yo'q**, hudilarda futbolka rasmi turadi. 42 ta mahsulotga 11 ta rasm.
 - **Rang kontrasti:** eski narx (kulrang) va chegirma belgisi (qizil) WCAG AA dan past, Figma ranglari bo'lgani uchun o'zgartirilmagan.
-- **Ma'lumotlar brauzerda:** backend yo'q, akkaunt va buyurtmalar `localStorage` da.
+- **Ma'lumotlar brauzerda:** akkaunt va buyurtmalar 60-62 tasklargacha `localStorage` da. Ular yangi bazaga o'tmaydi.
+- **Hosting:** backend bilan Node ishlaydigan va diski saqlanadigan server kerak, statik hosting yetmaydi.
 - **Ikonkalar qo'lda chizilgan**, Figma'dagi asli bilan almashtirish kerak.
 - **Figma MCP limiti tugagan** (Starter tarif). Product Detail sahifasining rasmi olinmagan, faqat o'lchamlari bor (39-42 tasklar uchun kerak).
 - `~/.claude/commands/qwen.md` da "2 marta chiqmasa, o'zing tuzat" qatori eskirgan. Amaldagi qoida: Claude tuzatmaydi, xatoni aytadi.
@@ -90,7 +94,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Xotira qo'riqchisi: `~/.cache/shop-co-qwen/guard.sh` (fonda). `cool.sh` (harorat tanaffusi) ishlatilmaydi.
-4. Reja tugagan. Qolgani: ochiq masalalar, push va `main` ga qo'shish, hostingga joylash (foydalanuvchi ruxsati bilan).
+4. Keyingi task: **57, mahsulot va sharhlar API**. Talab fayli va testlari hali yozilmagan, avval Claude yozadi. Nimalarga e'tibor berish: [backend.md](backend.md), "Keyingi tasklar uchun eslatmalar".
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
@@ -120,3 +124,4 @@ Figma suratlari va o'lchamlari (`metadata.xml`): `docs/figma/`. Figma limiti tug
 - **Testlar ko'rinishni tekshirmaydi.** Tabs, Pagination, Drawer va Toast xatolari faqat suratda ko'ringan. Mobil o'lchamni ham suratga oling.
 - **Tez-tez takrorlanadigan xatolar:** `width: 100%` unutilishi, CSS'da yo'q klass, `:focus-visible` ning umumiy qoidasi `outline: none` dan ustun kelishi.
 - **Harorat:** og'ir taskda chip 2 daqiqada 90°C dan oshishi mumkin. Ventilyator to'liq tezlikda bo'lsa, tanaffuslar kamroq. Ish tugagach "Auto" ga qaytaring.
+- **Test yiqilsa, avval testni ham tekshiring.** 56-taskda xato testda edi. `beforeEach(() => mock.mockClear())` yozmang, qavs ichida yozing: `beforeEach(() => { mock.mockClear(); })`.
