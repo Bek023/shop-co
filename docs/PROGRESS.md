@@ -4,8 +4,8 @@ Oxirgi yangilanish: 2027-01-01. Branch: `qwen/ui-components` (`main` ga qo'shilm
 
 ## Qisqacha
 
-- 01-49 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (49-task commit'ida).
-- Komponentlar `/ui` sahifasida. Checkout va buyurtma sahifalari hali bo'sh (`PlaceholderPage`).
+- 01-50 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (50-task commit'ida).
+- Komponentlar `/ui` sahifasida. Buyurtma sahifasi hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
 Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
@@ -65,6 +65,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 47 | SignUpPage va LoginPage | 2 | yozilmagan | Promo kod telefonda ikki qatorga bo'lingan. Qizish sabab ish uzilgan, uchinchi urinish jurnali bo'sh |
 | 48 | Buyurtma servisi | 0 | 5 daq | |
 | 49 | ProfilePage va OrderList | 1 | 30 daq | Jadvalda `role`, uzun ism. Topshiriq katta edi: kontekst to'lib, Qwen fayllarni qayta o'qigan |
+| 50 | CheckoutForm va CheckoutPage | 0 | 4 daq | Ikki kichik topshiriqqa bo'lingan, ikkalasi birinchi urinishda qabul qilindi |
 
 ## Ochiq masalalar
 
@@ -82,7 +83,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Xotira qo'riqchisi: `~/.cache/shop-co-qwen/guard.sh` (fonda). `cool.sh` (harorat tanaffusi) ishlatilmaydi.
-4. Keyingi task: 50, ikkita kichik topshiriqda (`run.sh` bilan): avval `CheckoutForm`, keyin `CheckoutPage` va `App.tsx`.
+4. Keyingi task: 51. Topshiriqni kichik va to'liq yozing (namuna: `~/.cache/shop-co-qwen/p50-2.txt`), `run.sh` bilan bering.
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
