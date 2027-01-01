@@ -96,4 +96,14 @@
     font-weight: var(--font-medium);
     text-align: left;
   }
+
+  .table td a {
+    position: relative;
+  }
+
+  .table td a::after {
+    content: '';
+    position: absolute;
+    inset: -11px -8px;
+  }
 }

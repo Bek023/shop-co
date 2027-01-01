@@ -118,12 +118,28 @@
     grid-column: 1 / -1;
   }
 
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .description {
     margin-top: 14px;
   }
 
   .social {
-    margin-top: 20px;
+    gap: 0;
+    margin-top: 12px;
+    margin-left: -8px;
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
   }
 
   .columnTitle {
@@ -131,11 +147,12 @@
   }
 
   .columnList {
-    gap: 13px;
-    margin-top: 16px;
+    gap: 0;
+    margin-top: 10px;
   }
 
   .columnLink {
+    padding: 6.5px 0;
     font-size: 14px;
   }
 
