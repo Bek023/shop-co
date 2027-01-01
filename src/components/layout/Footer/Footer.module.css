@@ -1,0 +1,165 @@
+.footer {
+  position: relative;
+  margin-top: 80px;
+  background: linear-gradient(to bottom, var(--color-white) 90px, var(--color-gray) 90px);
+}
+
+.container {
+  width: min(100% - 2 * var(--page-gutter), var(--container));
+  margin-inline: auto;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.brand {
+  width: 248px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 33px;
+  line-height: 1;
+}
+
+.description {
+  margin-top: 25px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+
+.social {
+  display: flex;
+  gap: 12px;
+  margin-top: 35px;
+  list-style: none;
+}
+
+.column {
+  min-width: 0;
+}
+
+.columnTitle {
+  font-size: 16px;
+  font-weight: var(--font-medium);
+  letter-spacing: 3px;
+  line-height: 18px;
+}
+
+.columnList {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.columnLink {
+  display: block;
+  font-size: 16px;
+  line-height: 19px;
+  color: var(--color-text-secondary);
+}
+
+.columnLink:hover {
+  text-decoration: underline;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+  padding: 20px 0 80px;
+  border-top: 1px solid var(--color-border);
+}
+
+.copyright {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .column {
+    flex: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    background: linear-gradient(
+      to bottom,
+      var(--color-white) 135px,
+      var(--color-gray) 135px
+    );
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .description {
+    margin-top: 14px;
+  }
+
+  .social {
+    gap: 0;
+    margin-top: 12px;
+    margin-left: -8px;
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .columnTitle {
+    margin: 0;
+  }
+
+  .columnList {
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .columnLink {
+    padding: 6.5px 0;
+    font-size: 14px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+  }
+}

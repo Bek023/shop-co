@@ -1,0 +1,49 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.sm {
+  height: 39px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.md {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.selected {
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: var(--font-medium);
+}
+
+@media (max-width: 767px) {
+  .md {
+    height: 39px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+  }
+}

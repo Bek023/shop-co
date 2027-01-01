@@ -1,0 +1,72 @@
+.wrapper {
+  display: grid;
+  gap: 4px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  margin: 0;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-small);
+}
+
+.check {
+  display: none;
+  width: 14px;
+  height: 14px;
+}
+
+.input:checked + .box {
+  background: var(--color-black);
+}
+
+.input:checked + .box .check {
+  display: block;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  font-size: 14px;
+  color: var(--color-discount);
+}
+
+.invalid .box {
+  border-color: var(--color-discount);
+}
+
+.disabled {
+  opacity: 0.4;
+}
+
+.disabled .label {
+  cursor: not-allowed;
+}

@@ -1,0 +1,9 @@
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.error {
+  font-size: 14px;
+  color: var(--color-discount);
+}

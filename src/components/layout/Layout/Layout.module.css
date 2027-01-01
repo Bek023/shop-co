@@ -1,0 +1,25 @@
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+}
+
+.skipLink:focus {
+  left: 0;
+  padding: 8px 16px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.main {
+  min-height: 60vh;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.main:has(.loading) + footer {
+  display: none;
+}

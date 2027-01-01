@@ -1,0 +1,96 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-gray);
+  border-radius: var(--radius-pill);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.value {
+  text-align: center;
+  font-weight: var(--font-medium);
+}
+
+.icon {
+  display: block;
+}
+
+.md {
+  width: 170px;
+  height: 52px;
+}
+
+.md .button {
+  width: 44px;
+}
+
+.md .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.md .value {
+  font-size: 16px;
+}
+
+.sm {
+  width: 126px;
+  height: 44px;
+}
+
+.sm .button {
+  width: 44px;
+}
+
+.sm .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sm .value {
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .md {
+    width: 110px;
+    height: 44px;
+  }
+
+  .md .button {
+    width: 36px;
+  }
+
+  .md .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .md .value {
+    font-size: 14px;
+  }
+
+  .sm {
+    width: 105px;
+    height: 44px;
+  }
+
+  .sm .button {
+    width: 36px;
+  }
+}

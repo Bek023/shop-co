@@ -1,0 +1,148 @@
+.page {
+  width: min(100% - 2 * var(--page-gutter), var(--container));
+  margin-inline: auto;
+  padding-top: 24px;
+}
+
+.crumbs {
+  margin-bottom: 24px;
+  line-height: 22px;
+}
+
+.page h1 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: var(--font-bold);
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 715fr) minmax(0, 505fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+}
+
+.details dt {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--color-text-secondary);
+}
+
+.details dd {
+  margin: 4px 0 0;
+  line-height: 22px;
+  font-weight: var(--font-medium);
+  overflow-wrap: anywhere;
+}
+
+.list {
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--font-bold);
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.option {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--color-text-secondary);
+}
+
+.price {
+  font-weight: var(--font-bold);
+  flex-shrink: 0;
+}
+
+.loading {
+  min-height: 300px;
+  color: var(--color-text-secondary);
+}
+
+.alert {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 40px var(--page-gutter);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+}
+
+@media (max-width: 1023px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 20px;
+  }
+
+  .crumbs {
+    margin-bottom: 12px;
+  }
+
+  .page h1 {
+    font-size: 32px;
+    line-height: 38px;
+    margin-bottom: 20px;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .list {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,77 @@
+t1-a1 exit=0 seconds=4342
+t2-a1 exit=0 seconds=293
+t3-a1 exit=0 seconds=161
+t3-a2 exit=0 seconds=61
+t04-a1 exit=0 seconds=222
+t04-a2 exit=0 seconds=37
+t05-a1 exit=0 seconds=115
+t05-a2 exit=0 seconds=42
+t06-a1 exit=0 seconds=124
+t07-a1 exit=0 seconds=318
+t08-a1 exit=0 seconds=145
+t09-a1 exit=0 seconds=268
+t09-a2 exit=0 seconds=50
+t10-a1 exit=0 seconds=145
+t11-a1 exit=0 seconds=177
+t12-a1 exit=143 seconds=203
+t12-a1 exit=0 seconds=246
+t12-a1 exit=0 seconds=127 limit_hits=0
+t12-a2 exit=0 seconds=69 limit_hits=0
+t13-a1 exit=0 seconds=204 limit_hits=0
+t13-a2 exit=0 seconds=61 limit_hits=0
+t14-a1 exit=0 seconds=462 limit_hits=1
+t14-a2 exit=0 seconds=76 limit_hits=0
+t15-a1 exit=0 seconds=228 limit_hits=0
+t15-a2 exit=0 seconds=78 limit_hits=0
+t16-a1 exit=0 seconds=193 limit_hits=0
+t16-a2 exit=0 seconds=66 limit_hits=0
+t17-a1 exit=0 seconds=283 limit_hits=0
+t17-a2 exit=0 seconds=71 limit_hits=0
+t18-a1 exit=0 seconds=195 limit_hits=0
+t18-a2 exit=0 seconds=80 limit_hits=0
+t19-a1 exit=0 seconds=323 limit_hits=0
+app run exit=0 seconds=61
+t20-a1 exit=0 seconds=2255 limit_hits=1 session=ses_d379d6147ffe8gjU80koyhjoF3
+t20-a2 stopped: long reasoning, no edits
+t20-a3 exit=0 seconds=226 limit_hits=0 session=ses_d37563768ffe0V4RoF0Qw8WUdD
+t20-a4 exit=0 seconds=88 limit_hits=0 session=ses_d3752c477ffeisjnT09Eq6flvx
+t21-a1 exit=0 seconds=231 limit_hits=0 session=ses_d356d5757ffeSCb3z8Zgc5vQ7X
+t22-a1 exit=0 seconds=211 limit_hits=0 session=ses_d356957f7ffebCUmFzhhBFAVIy
+t23-a1 exit=0 seconds=204 limit_hits=0 session=ses_d3565c0dbffe5U2c1jzpCNzuL7
+t24-a1 exit=0 seconds=580 limit_hits=0 session=ses_d3561729dffeAn6jlijXdU5AUS
+t25-a1 exit=0 seconds=235 limit_hits=0 session=ses_d35583888ffeJC94SRjmXi4G8p
+t25-a2 exit=0 seconds=83 limit_hits=0 session=ses_d35543cf2ffeFSuAmsBdUCW2G7
+t26-a1 exit=0 seconds=554 limit_hits=0 session=ses_d355285e6ffe9RSjuRws58jpM2
+t26-a2 exit=0 seconds=61 limit_hits=0 session=ses_d3549d81dffeuljeMbbSlOlKbT
+t27-a1 exit=0 seconds=647 limit_hits=0 session=ses_d3548607bffe0YWTctcTRpScqX
+t28-a1 exit=0 seconds=372 limit_hits=0 session=ses_d353dd329ffeR11QUkntvo5V91
+t28-a2 exit=0 seconds=53 limit_hits=0 session=ses_d3537cd73ffeTeLPM6N5e6V55e
+t29-a1 exit=0 seconds=98 limit_hits=0 session=ses_d35369592ffe9GfvoRFXAiUGP7
+t30-a1 exit=0 seconds=622 limit_hits=0 session=ses_d353462acffe5jF8YGOwT75L0S
+t30-a2 exit=0 seconds=75 limit_hits=0 session=ses_d352a6314ffeBXjaBu3F5pyB0s
+t31-a1 exit=0 seconds=746 limit_hits=0 session=ses_d3528572effe5juutZHjcQyVsh
+t31-a2 exit=0 seconds=48 limit_hits=0 session=ses_d351c872dffexW4BB1o8yxqb9y
+t32-a1 exit=0 seconds=1077 limit_hits=0 session=ses_d351b3443ffem8ibUdTmp7H2ge
+t33-a1 exit=0 seconds=168 limit_hits=0 session=ses_d3509ee8fffeAD2TmF0dKya372
+t33-a2 exit=0 seconds=47 limit_hits=0 session=ses_d3506ec2bffeh0luTpF49OmMss
+t34-a1 exit=0 seconds=152 limit_hits=0 session=ses_d35057e8fffeybtBpEnHFS4Pzr
+t34-a2 exit=0 seconds=83 limit_hits=0 session=ses_d3502b301ffedGfebFPAAfNj2P
+t35-a1 exit=0 seconds=205 limit_hits=0 session=ses_d3500549fffeJszJtc0KmeirnM
+t36-a1 exit=0 seconds=355 limit_hits=0 session=ses_d34fbd470ffeG4gnTaQEwDekTy
+t36-a2 exit=0 seconds=37 limit_hits=0 session=ses_d34f61bc1ffegjMZddleLuuVzb
+t36-a3 exit=0 seconds=50 limit_hits=0 session=ses_d34f50bb8ffepWYrCMOn7wXvwh
+t37-a1 exit=0 seconds=470 limit_hits=0 session=ses_d34f43619ffezApa62suKIhSRO
+t37-a2 exit=0 seconds=60 limit_hits=0 session=ses_d34ecb78effewAg0fAAYO2Hmyz
+t38-a1 exit=0 seconds=580 limit_hits=0 session=ses_d34eb5cbdffeGkVN8vZjNTzYeX
+t39-a1 exit=0 seconds=122 limit_hits=0 session=ses_d34e1bae9ffec97LYT291B8pX7
+t40-a1 stopped seconds=1880 limit_hits=0 (test bug, fixed by hand)
+t41-a1 exit=0 seconds=590 limit_hits=0 session=ses_d34c1719cffeAzVciEhoQYEB8r
+t42-a1 exit=0 seconds=527 limit_hits=0 session=ses_d34b7b4eaffexG2P23jb7RubfP
+t42-a2 exit=0 seconds=65 limit_hits=0 session=ses_d34aef16cffemi4HaWb21FS0D2
+t43-a1 exit=0 seconds=136 limit_hits=0 session=ses_d34addcccffeL7xjJI8uODSwtY
+t44-a1 exit=0 seconds=708 limit_hits=0 session=ses_d34ab562effequhn7EdyYnxF5q
+t44-a2 exit=0 seconds=259 limit_hits=0 session=ses_d349fd6a1ffe4652Yo6EJbzQkN
+t44-a3 exit=0 seconds=78 limit_hits=0 session=ses_d3488f672ffeggKCAzvydwSIXA
+t45-a1 exit=0 seconds=691 limit_hits=0 session=ses_d3486f3caffeFq5kvmjh9gstp3
+t46-a1 exit=0 seconds=473 limit_hits=0 session=ses_d347b66feffesdaYKPArOKx4AA
+t46-a2 exit=0 seconds=61 limit_hits=0 session=ses_d34735502ffeL85FkE5EH33cvk

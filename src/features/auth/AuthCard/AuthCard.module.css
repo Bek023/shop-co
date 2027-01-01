@@ -1,0 +1,32 @@
+.card {
+  width: min(100% - 2 * var(--page-gutter), 505px);
+  margin: 40px auto 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: var(--font-bold);
+  margin-bottom: 24px;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.footer a {
+  color: var(--color-black);
+  text-decoration: underline;
+  font-weight: var(--font-medium);
+}
+
+@media (max-width: 767px) {
+  .card {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,72 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+.imageBlock {
+  display: block;
+  aspect-ratio: 295 / 298;
+  border-radius: var(--radius-card);
+  background: var(--color-gray);
+  margin-bottom: 8px;
+}
+
+.bar {
+  border-radius: var(--radius-small);
+  background: var(--color-gray);
+}
+
+.name {
+  height: 27px;
+  width: 80%;
+}
+
+.rating {
+  height: 19px;
+  width: 50%;
+}
+
+.price {
+  height: 32px;
+  width: 35%;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 767px) {
+  .skeleton {
+    gap: 4px;
+  }
+
+  .imageBlock {
+    margin-bottom: 6px;
+  }
+
+  .name {
+    height: 22px;
+  }
+
+  .rating {
+    height: 16px;
+  }
+
+  .price {
+    height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
