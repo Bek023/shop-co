@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Route, Routes, useParams } from 'react-router';
 import { Layout } from './components/layout/Layout/Layout';
+import { RequireAuth } from './components/layout/RequireAuth';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 
 const UiPage = lazy(() =>
@@ -51,6 +52,11 @@ const LoginPage = lazy(() =>
     default: module.LoginPage,
   })),
 );
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage/ProfilePage').then((module) => ({
+    default: module.ProfilePage,
+  })),
+);
 
 const stylesList = ['all', 'casual', 'formal', 'party', 'gym'];
 
@@ -75,7 +81,14 @@ export function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/sign-up" element={<SignUpPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
+          <Route
+            path="/profile"
+            element={
+              <RequireAuth>
+                <ProfilePage />
+              </RequireAuth>
+            }
+          />
           <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
           <Route path="/order/:number" element={<PlaceholderPage title="Order" />} />
           <Route path="/ui" element={<UiPage />} />
