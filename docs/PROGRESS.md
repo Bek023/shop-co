@@ -1,10 +1,10 @@
 # SHOP.CO: ish holati
 
-Oxirgi yangilanish: 2027-01-01. Branch: `qwen/ui-components` (`main` ga qo'shilmagan).
+Oxirgi yangilanish: 2027-01-02. Branch: `qwen/ui-components` (`main` ga qo'shilmagan).
 
 ## Qisqacha
 
-- 01-53 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (53-task commit'ida).
+- 01-54 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (54-task commit'ida).
 - Komponentlar `/ui` sahifasida. Hamma sahifalar tayyor.
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -69,6 +69,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 51 | OrderPage | 0 | 3 daq | Birinchi urinishda qabul qilindi |
 | 52 | To'liq xarid testi | 0 | Qwen kerak bo'lmadi | Saytda xato chiqmadi |
 | 53 | Oraliq kengliklar | 0 | 2 daq | 13 sahifa va holat, 7 kenglik: aylanish va kesilgan matn yo'q. Bosish joylari 44px qilindi, footer havolalari 32px qoldi (Figma oralig'i) |
+| 54 | Accessibility va klaviatura | 0 | to'xtatilgan | Kod birinchi urinishda to'g'ri. Claude testida `scrollIntoView` yo'q edi, Qwen shu ustida tiqilib qolgani uchun to'xtatilgan |
 
 ## Ochiq masalalar
 
@@ -86,7 +87,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Xotira qo'riqchisi: `~/.cache/shop-co-qwen/guard.sh` (fonda). `cool.sh` (harorat tanaffusi) ishlatilmaydi.
-4. Keyingi task: 54 (avval Claude o'lchab, xatolar ro'yxatini tuzadi). Topshiriqni kichik va to'liq yozing (namuna: `~/.cache/shop-co-qwen/p50-2.txt`), `run.sh` bilan bering.
+4. Keyingi task: 55 (avval Claude o'lchab, xatolar ro'yxatini tuzadi). Topshiriqni kichik va to'liq yozing (namuna: `~/.cache/shop-co-qwen/p50-2.txt`), `run.sh` bilan bering.
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
