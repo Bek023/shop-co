@@ -81,7 +81,7 @@ export function SignUpPage() {
           <p>Here is your promo code for 20% off your first order.</p>
           <div className={styles.promoRow}>
             <span className={styles.code}>{user.promoCode}</span>
-            <Button variant="outline" onClick={copyPromo}>
+            <Button size="sm" variant="outline" onClick={copyPromo}>
               Copy
             </Button>
           </div>
