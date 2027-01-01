@@ -12,10 +12,12 @@ import { colorOptions } from '../../data/colors';
 import { createOrder } from '../../services/orderService';
 import { useCart } from '../../store/cart/useCart';
 import { useSession } from '../../store/session/useSession';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { formatPrice } from '../../utils/price';
 import styles from './CheckoutPage.module.css';
 
 export function CheckoutPage() {
+  usePageTitle('Checkout');
   const { lines, clear } = useCart();
   const { user, refresh } = useSession();
   const { items, totals, promoCode, discountPercent, loading, error, retry } =

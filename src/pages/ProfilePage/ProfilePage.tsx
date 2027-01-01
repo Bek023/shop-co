@@ -1,9 +1,11 @@
 import { Button } from '../../components/ui/Button/Button';
 import { OrderList } from '../../features/profile/OrderList/OrderList';
 import { useSession } from '../../store/session/useSession';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import styles from './ProfilePage.module.css';
 
 export function ProfilePage() {
+  usePageTitle('My Profile');
   const { user, logout } = useSession();
 
   if (user === null) {

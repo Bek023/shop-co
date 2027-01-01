@@ -5,12 +5,19 @@ interface EmptyStateProps {
   title: string;
   message: string;
   action: ReactNode;
+  headingLevel?: 1 | 2;
 }
 
-export function EmptyState({ title, message, action }: EmptyStateProps) {
+export function EmptyState({
+  title,
+  message,
+  action,
+  headingLevel = 2,
+}: EmptyStateProps) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
     <section className={styles.emptyState}>
-      <h2 className={styles.title}>{title}</h2>
+      <Heading className={styles.title}>{title}</Heading>
       <p className={styles.message}>{message}</p>
       <div className={styles.action}>{action}</div>
     </section>

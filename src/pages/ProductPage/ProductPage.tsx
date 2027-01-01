@@ -9,6 +9,7 @@ import { ProductGallery } from '../../features/product/ProductGallery/ProductGal
 import { ProductInfo } from '../../features/product/ProductInfo/ProductInfo';
 import { ReviewsSection } from '../../features/reviews/ReviewsSection/ReviewsSection';
 import { useAsync } from '../../hooks/useAsync';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import {
   getRelatedProducts,
   getProduct,
@@ -42,6 +43,8 @@ function ProductContent({ id }: ProductContentProps) {
   const product = useAsync(() => getProduct(id), `product-${id}-${attempt}`);
   const reviews = useAsync(() => getReviews(id), `reviews-${id}-${attempt}`);
   const related = useAsync(() => getRelatedProducts(id, 4), `related-${id}-${attempt}`);
+
+  usePageTitle(product.data?.name ?? null);
 
   if (product.error !== null) {
     return (

@@ -11,9 +11,11 @@ import { findPromo } from '../../features/cart/promo';
 import { useCartDetails } from '../../features/cart/useCartDetails';
 import { useCart } from '../../store/cart/useCart';
 import { useSession } from '../../store/session/useSession';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import styles from './CartPage.module.css';
 
 export function CartPage() {
+  usePageTitle('Cart');
   const { lines, setQuantity, remove, applyPromo, removePromo } = useCart();
   const { user } = useSession();
   const [promoError, setPromoError] = useState<string | null>(null);

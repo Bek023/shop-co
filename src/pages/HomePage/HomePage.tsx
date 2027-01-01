@@ -7,6 +7,7 @@ import { Hero } from '../../features/home/Hero/Hero';
 import { ProductSection } from '../../features/home/ProductSection/ProductSection';
 import { ReviewCarousel } from '../../features/home/ReviewCarousel/ReviewCarousel';
 import { useAsync } from '../../hooks/useAsync';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import {
   getFeaturedReviews,
   getNewArrivals,
@@ -18,6 +19,7 @@ import styles from './HomePage.module.css';
 const NO_REVIEWS: Review[] = [];
 
 export function HomePage() {
+  usePageTitle('');
   const { hash } = useLocation();
   const [attempt, setAttempt] = useState(0);
 

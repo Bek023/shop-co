@@ -20,9 +20,11 @@ import { Toast } from '../../components/ui/Toast/Toast';
 import { ProductCard } from '../../features/catalog/ProductCard/ProductCard';
 import { products } from '../../data/products';
 import { useState } from 'react';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import styles from './UiPage.module.css';
 
 export function UiPage() {
+  usePageTitle('UI components');
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [quantity, setQuantity] = useState(1);
   const [smallQuantity, setSmallQuantity] = useState(1);

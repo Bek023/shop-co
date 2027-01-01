@@ -8,6 +8,7 @@ import { AuthCard } from '../../features/auth/AuthCard/AuthCard';
 import { useForm } from '../../hooks/useForm';
 import type { FormErrors } from '../../hooks/useForm';
 import { useSession } from '../../store/session/useSession';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { email, required } from '../../utils/validation';
 import styles from './LoginPage.module.css';
 
@@ -37,6 +38,7 @@ function getTarget(state: unknown): string {
 }
 
 export function LoginPage() {
+  usePageTitle('Log In');
   const { user, login } = useSession();
   const location = useLocation();
   const [wasSignedIn] = useState(user !== null);

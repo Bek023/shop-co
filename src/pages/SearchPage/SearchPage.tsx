@@ -6,6 +6,7 @@ import { EmptyState } from '../../components/ui/EmptyState/EmptyState';
 import { CatalogView } from '../../features/catalog/CatalogView/CatalogView';
 import { parseCatalogQuery, toSearchParams } from '../../features/catalog/catalogQuery';
 import { useAsync } from '../../hooks/useAsync';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { getProducts } from '../../services/productService';
 import styles from './SearchPage.module.css';
 
@@ -20,6 +21,8 @@ export function SearchPage() {
   const tooShort = text.length < 2;
 
   const title = tooShort ? 'Search' : `Results for "${text}"`;
+
+  usePageTitle(title);
 
   return (
     <div className={styles.page}>

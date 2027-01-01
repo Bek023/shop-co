@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button/Button';
 import { OrderSummary } from '../../features/cart/OrderSummary/OrderSummary';
 import { colorOptions } from '../../data/colors';
 import { useAsync } from '../../hooks/useAsync';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { getOrder } from '../../services/orderService';
 import { useSession } from '../../store/session/useSession';
 import { formatPrice } from '../../utils/price';
@@ -27,6 +28,11 @@ export function OrderPage() {
     error,
     loading,
   } = useAsync(() => getOrder(number), `order-${number}-${attempt}`);
+
+  const visible =
+    order !== null && (order.userId === undefined || order.userId === user?.id);
+
+  usePageTitle(visible ? `Order ${number}` : null);
 
   if (loading) {
     return (

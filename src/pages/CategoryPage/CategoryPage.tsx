@@ -7,6 +7,7 @@ import { CatalogView } from '../../features/catalog/CatalogView/CatalogView';
 import { parseCatalogQuery, toSearchParams } from '../../features/catalog/catalogQuery';
 import type { CatalogQuery } from '../../features/catalog/catalogQuery';
 import { useAsync } from '../../hooks/useAsync';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { getProducts } from '../../services/productService';
 import type { DressStyle } from '../../types/product';
 import styles from './CategoryPage.module.css';
@@ -41,6 +42,8 @@ export function CategoryPage() {
         : query.isNew
           ? 'New Arrivals'
           : 'All Products';
+
+  usePageTitle(title);
 
   const onQueryChange = (next: CatalogQuery) => setParams(toSearchParams(next));
 

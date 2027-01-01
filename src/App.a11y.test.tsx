@@ -37,6 +37,7 @@ beforeEach(() => {
   localStorage.clear();
   document.title = 'Old title';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  Element.prototype.scrollIntoView = vi.fn();
 });
 afterEach(() => vi.restoreAllMocks());
 

@@ -10,6 +10,7 @@ import { useForm } from '../../hooks/useForm';
 import type { FormErrors } from '../../hooks/useForm';
 import { useSession } from '../../store/session/useSession';
 import { useToast } from '../../store/toast/useToast';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { email, minLength, required } from '../../utils/validation';
 import styles from './SignUpPage.module.css';
 
@@ -36,6 +37,7 @@ function validate(values: SignUpValues): FormErrors<SignUpValues> {
 }
 
 export function SignUpPage() {
+  usePageTitle('Sign Up');
   const { user, register } = useSession();
   const { showToast } = useToast();
   const [wasSignedIn] = useState(user !== null);
