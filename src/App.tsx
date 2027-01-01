@@ -12,9 +12,9 @@ const NotFoundPage = lazy(() =>
     default: module.NotFoundPage,
   })),
 );
-const PlaceholderPage = lazy(() =>
-  import('./pages/PlaceholderPage/PlaceholderPage').then((module) => ({
-    default: module.PlaceholderPage,
+const OrderPage = lazy(() =>
+  import('./pages/OrderPage/OrderPage').then((module) => ({
+    default: module.OrderPage,
   })),
 );
 const HomePage = lazy(() =>
@@ -95,7 +95,7 @@ export function App() {
             }
           />
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/order/:number" element={<PlaceholderPage title="Order" />} />
+          <Route path="/order/:number" element={<OrderPage />} />
           <Route path="/ui" element={<UiPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
