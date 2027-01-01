@@ -14,7 +14,13 @@ export function Layout() {
       <TopBanner />
       <Header />
       <main id="main" tabIndex={-1} className={styles.main}>
-        <Suspense fallback={<p role="status">Loading...</p>}>
+        <Suspense
+          fallback={
+            <p role="status" className={styles.loading}>
+              Loading...
+            </p>
+          }
+        >
           <Outlet />
         </Suspense>
       </main>

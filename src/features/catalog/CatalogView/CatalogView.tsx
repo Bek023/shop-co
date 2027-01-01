@@ -98,7 +98,10 @@ export function CatalogView({
         ) : result.total === 0 ? (
           emptyState
         ) : (
-          <ProductGrid products={result.items} columns={3} />
+          <>
+            <h2 className={styles.srOnly}>Products</h2>
+            <ProductGrid products={result.items} columns={3} />
+          </>
         )}
         {!loading && result.totalPages > 1 ? (
           <div className={styles.pagination}>

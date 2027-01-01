@@ -26,14 +26,26 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
                 aria-pressed={index === selected}
                 onClick={() => setSelected(index)}
               >
-                <img className={styles.image} src={image} alt="" />
+                <img
+                  className={styles.image}
+                  src={image}
+                  alt=""
+                  width={283}
+                  height={286}
+                />
               </button>
             </li>
           ))}
         </ul>
       ) : null}
       <div className={styles.main}>
-        <img className={styles.image} src={images[selected]} alt={name} />
+        <img
+          className={styles.image}
+          src={images[selected]}
+          alt={name}
+          width={283}
+          height={286}
+        />
       </div>
     </div>
   );

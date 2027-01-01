@@ -19,3 +19,7 @@
 .main:focus {
   outline: none;
 }
+
+.main:has(.loading) + footer {
+  display: none;
+}
