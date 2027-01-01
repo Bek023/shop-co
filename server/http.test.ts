@@ -29,7 +29,9 @@ beforeAll(async () => {
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
 afterAll(() => new Promise((resolve) => server.close(resolve)));
-beforeEach(() => handle.mockClear());
+beforeEach(() => {
+  handle.mockClear();
+});
 
 test('passes the request and the answer through', async () => {
   const response = await fetch(`${base}/api/x?y=1`, {
