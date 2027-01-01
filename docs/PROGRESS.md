@@ -4,8 +4,8 @@ Oxirgi yangilanish: 2027-01-01. Branch: `qwen/ui-components` (`main` ga qo'shilm
 
 ## Qisqacha
 
-- 01-48 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (48-task commit'ida).
-- Komponentlar `/ui` sahifasida. Profil, checkout va buyurtma sahifalari hali bo'sh (`PlaceholderPage`).
+- 01-49 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (49-task commit'ida).
+- Komponentlar `/ui` sahifasida. Checkout va buyurtma sahifalari hali bo'sh (`PlaceholderPage`).
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
 Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
@@ -64,6 +64,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 46 | validation va useForm | 1 | 10 daq | setValue turi maydonga bog'landi |
 | 47 | SignUpPage va LoginPage | 2 | yozilmagan | Promo kod telefonda ikki qatorga bo'lingan. Qizish sabab ish uzilgan, uchinchi urinish jurnali bo'sh |
 | 48 | Buyurtma servisi | 0 | 5 daq | |
+| 49 | ProfilePage va OrderList | 1 | 30 daq | Jadvalda `role`, uzun ism. Topshiriq katta edi: kontekst to'lib, Qwen fayllarni qayta o'qigan |
 
 ## Ochiq masalalar
 
@@ -80,8 +81,8 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
-3. Harorat va xotira qo'riqchilari: `~/.cache/shop-co-qwen/cool.sh` va `guard.sh` (fonda).
-4. Keyingi task: `~/.cache/shop-co-qwen/stage.sh 49 "src/App.tsx, src/services/orderService.ts, src/components/ui/EmptyState/EmptyState.tsx, src/utils/price.ts"`
+3. Xotira qo'riqchisi: `~/.cache/shop-co-qwen/guard.sh` (fonda). `cool.sh` (harorat tanaffusi) ishlatilmaydi.
+4. Keyingi task: 50, ikkita kichik topshiriqda (`run.sh` bilan): avval `CheckoutForm`, keyin `CheckoutPage` va `App.tsx`.
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
@@ -98,7 +99,7 @@ Figma suratlari va o'lchamlari (`metadata.xml`): `docs/figma/`. Figma limiti tug
 | `look.sh`, `check.sh` | O'zgarishlar; build, lint, test va prettier |
 | `commit2.sh` | Faqat talabda yozilgan fayllarni, hamma tekshiruv o'tsa, commit qiladi |
 | `shot2.sh` | `/ui` ning oxirgi bo'limini 1024 va 390px da suratga oladi |
-| `cool.sh` | Chip 90°C dan ikki o'lchovda oshsa: Qwen to'xtaydi, model xotiradan chiqadi, 10 daqiqa tanaffus |
+| `cool.sh` | Ishlatilmaydi. Chip 90°C dan ikki o'lchovda oshsa: Qwen to'xtaydi, model xotiradan chiqadi, 10 daqiqa tanaffus |
 | `guard.sh` | Xotira 83% ga yetsa modelni bo'shatadi |
 | `step.sh`, `commit.sh` | 04-19 komponentlar uchun ishlatilgan eski variantlar |
 
