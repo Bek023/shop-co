@@ -4,7 +4,7 @@ Oxirgi yangilanish: 2027-01-02. Branch: `qwen/ui-components` (`main` ga qo'shilm
 
 ## Qisqacha
 
-- 01-54 tasklar tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (54-task commit'ida).
+- 01-55 tasklarning hammasi tayyor, tekshirilgan va commit qilingan. Build, lint, prettier va hamma testlar o'tgan (55-task commit'ida).
 - Komponentlar `/ui` sahifasida. Hamma sahifalar tayyor.
 - Kodni lokal Qwen yozadi. Claude task beradi, tekshiradi, xatoni qaytaradi, lekin kodni o'zi tuzatmaydi.
 
@@ -70,6 +70,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 | 52 | To'liq xarid testi | 0 | Qwen kerak bo'lmadi | Saytda xato chiqmadi |
 | 53 | Oraliq kengliklar | 0 | 2 daq | 13 sahifa va holat, 7 kenglik: aylanish va kesilgan matn yo'q. Bosish joylari 44px qilindi, footer havolalari 32px qoldi (Figma oralig'i) |
 | 54 | Accessibility va klaviatura | 0 | to'xtatilgan | Kod birinchi urinishda to'g'ri. Claude testida `scrollIntoView` yo'q edi, Qwen shu ustida tiqilib qolgani uchun to'xtatilgan |
+| 55 | Tezlik | 1 | 3 daq | Yuklanishda footer sakragan. Lighthouse mobil, 6 sahifa: Performance 97-100, Accessibility 97-100, qolganlari 100 |
 
 ## Ochiq masalalar
 
@@ -78,6 +79,8 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 - **Rasmlar vaqtinchalik.** Mahsulot, hero, uslub, brend va to'lov rasmlari Figma skrinshotlaridan qirqilgan, sifati past.
 - **`hero-mobile.webp` tepasida matn izi bor** (Figma suratidan qirqilgan), CSS tepasini kesib yashiradi. Asl rasm kelganda almashtiring.
 - **Hudi rasmi yo'q**, hudilarda futbolka rasmi turadi. 42 ta mahsulotga 11 ta rasm.
+- **Rang kontrasti:** eski narx (kulrang) va chegirma belgisi (qizil) WCAG AA dan past, Figma ranglari bo'lgani uchun o'zgartirilmagan.
+- **Ma'lumotlar brauzerda:** backend yo'q, akkaunt va buyurtmalar `localStorage` da.
 - **Ikonkalar qo'lda chizilgan**, Figma'dagi asli bilan almashtirish kerak.
 - **Figma MCP limiti tugagan** (Starter tarif). Product Detail sahifasining rasmi olinmagan, faqat o'lchamlari bor (39-42 tasklar uchun kerak).
 - `~/.claude/commands/qwen.md` da "2 marta chiqmasa, o'zing tuzat" qatori eskirgan. Amaldagi qoida: Claude tuzatmaydi, xatoni aytadi.
@@ -87,7 +90,7 @@ Ko'rish: `npm run dev`, keyin brauzerda `/ui`.
 1. OpenCode ilovasini oching (Qwen shu orqali ishlaydi, sessiyalar ilovada ko'rinadi).
 2. `docs/qwen/tools/setup.sh` ni ishga tushiring.
 3. Xotira qo'riqchisi: `~/.cache/shop-co-qwen/guard.sh` (fonda). `cool.sh` (harorat tanaffusi) ishlatilmaydi.
-4. Keyingi task: 55 (avval Claude o'lchab, xatolar ro'yxatini tuzadi). Topshiriqni kichik va to'liq yozing (namuna: `~/.cache/shop-co-qwen/p50-2.txt`), `run.sh` bilan bering.
+4. Reja tugagan. Qolgani: ochiq masalalar, push va `main` ga qo'shish, hostingga joylash (foydalanuvchi ruxsati bilan).
 5. Tekshiruvdan keyin: `~/.cache/shop-co-qwen/commit2.sh <raqam> "<commit matni>"`.
 
 22-28 tasklarning tayyor testlari ishlatib bo'lindi. 29 va undan keyingi tasklar uchun Claude talabni aniqlashtirib, testni task boshlanishidan oldin yozadi (`~/.cache/shop-co-qwen/overlay/<№>/`, `stage.sh` ularni joyiga qo'yadi). Umumiy reja: [tasks/README.md](tasks/README.md).
