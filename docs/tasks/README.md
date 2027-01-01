@@ -41,3 +41,13 @@ Kodni Qwen yozadi, Claude tekshiradi va xatolarni qaytaradi. Tartib raqam bo'yic
 | 53 | [Oraliq kengliklar](53-responsive-audit.md) | 10. Yakunlash |
 | 54 | [Accessibility va klaviatura](54-accessibility-audit.md) | 10. Yakunlash |
 | 55 | [Tezlik](55-performance-audit.md) | 10. Yakunlash |
+| 56 | [Server asosi va baza](56-server-core.md) | 11. Backend |
+| 57 | Mahsulot va sharhlar API | 11. Backend |
+| 58 | Auth va sessiya API | 11. Backend |
+| 59 | Buyurtma API | 11. Backend |
+| 60 | Front: API mijozi va mahsulotlar | 11. Backend |
+| 61 | Front: auth va sessiya | 11. Backend |
+| 62 | Front: buyurtmalar | 11. Backend |
+| 63 | Serverni ishga tushirish va yakuniy tekshiruv | 11. Backend |
+
+Backend rejasi: [backend.md](../backend.md).

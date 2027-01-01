@@ -3,3 +3,4 @@ dist
 .DS_Store
 *.local
 src/assets/fonts/Satoshi-Variable.woff2
+server/data

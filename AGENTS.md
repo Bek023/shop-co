@@ -1,6 +1,6 @@
 # SHOP.CO: loyiha qoidalari
 
-React + TypeScript + Vite. Backend yo'q, ma'lumotlar `src/data` ichida.
+React + TypeScript + Vite. Backend: `server/`, Node'ning o'z modullari va SQLite, reja `docs/backend.md` da.
 
 ## Qat'iy cheklovlar
 - Yangi paket o'rnatma. `package.json` ga tegma.
@@ -15,11 +15,17 @@ React + TypeScript + Vite. Backend yo'q, ma'lumotlar `src/data` ichida.
 `Nom/Nom.tsx`, `Nom/Nom.module.css`, `Nom/Nom.test.tsx` yonma-yon.
 Named export, props uchun `interface`. Namuna: `src/components/ui/DiscountBadge/`.
 
+## Server
+- Faqat `node:` modullari. Importda `.ts` kengaytmasi yoziladi, tiplar `import type` bilan.
+- `enum`, `namespace` va konstruktorda `private x` kabi qisqartma ishlatma (Node tiplarni faqat o'chiradi).
+- SQL qiymatlari faqat `?` orqali beriladi.
+
 ## Responsive
 Asosiy stil desktop uchun, mobil: `@media (max-width: 767px)`.
 
 ## Tekshirish
 - `npm run build`
+- `npx tsc --noEmit -p server`
 - `npm run lint`
 - `npx vitest run <KomponentNomi>`
 
